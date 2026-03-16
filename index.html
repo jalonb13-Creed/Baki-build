@@ -1,0 +1,1064 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="CREED PROGRESSION">
+<meta name="theme-color" content="#050505">
+<title>CREED — PROGRESSIVE PROGRAM</title>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500;600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+:root{--gold:#E8C84A;--red:#E84545;--blue:#4A9FE0;--green:#50C878;--orange:#FF6B35;--purple:#A855F7;--bg:#050505;--card:#0c0c0c;--card2:#121212;--border:#1e1e1e;--muted:#777;--dim:#444}
+html,body{background:var(--bg);color:#fff;min-height:100vh;overflow-x:hidden;font-family:'Oswald',sans-serif}
+::-webkit-scrollbar{width:3px;height:3px}
+::-webkit-scrollbar-thumb{background:var(--gold);border-radius:2px}
+
+#header{background:linear-gradient(180deg,#0a0800,var(--bg));border-bottom:2px solid var(--gold);padding:24px 16px 20px;text-align:center;position:relative;overflow:hidden}
+#header::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 0%,rgba(232,200,74,.15) 0%,transparent 60%);pointer-events:none}
+.hero-eye{font-family:'DM Sans';font-size:10px;letter-spacing:5px;color:var(--gold);margin-bottom:5px;opacity:.7}
+.hero-main{font-size:clamp(40px,11vw,76px);font-weight:700;letter-spacing:4px;line-height:1}
+.hero-sub{font-size:clamp(13px,3.5vw,22px);font-weight:400;color:var(--gold);letter-spacing:5px;margin-top:3px}
+.hero-desc{font-family:'DM Sans';font-size:12px;color:#555;margin-top:8px;line-height:1.6}
+.phase-pills{display:flex;justify-content:center;gap:6px;margin-top:14px;flex-wrap:wrap}
+.pill{padding:5px 12px;border-radius:20px;border:1px solid;font-family:'DM Sans';font-size:11px;font-weight:600;letter-spacing:.5px}
+
+#main-tabs{display:flex;background:#080808;border-bottom:1px solid var(--border);overflow-x:auto;position:sticky;top:0;z-index:100}
+.tab-btn{flex:1 0 auto;padding:12px 6px;background:transparent;color:var(--dim);font-size:clamp(9px,2.2vw,11px);font-weight:600;letter-spacing:.5px;font-family:'Oswald';border:none;cursor:pointer;white-space:nowrap;transition:all .15s}
+.tab-btn.active{background:var(--gold);color:#000}
+
+#content{max-width:860px;margin:0 auto;padding:16px 12px 80px}
+.tab-pane{display:none}.tab-pane.active{display:block}
+
+.info-bar{background:var(--card);border:1px solid var(--border);border-left:3px solid var(--gold);padding:12px 14px;margin-bottom:14px;font-family:'DM Sans';font-size:12px;color:var(--muted);line-height:1.6}
+
+/* PHASE SELECTOR */
+.phase-sel{display:flex;gap:6px;margin-bottom:14px;overflow-x:auto;padding-bottom:4px}
+.ph-btn{padding:10px 14px;background:var(--card2);border:1px solid var(--border);border-radius:2px;color:#666;cursor:pointer;text-align:center;transition:all .15s;flex-shrink:0;min-width:80px}
+.ph-btn.active{color:#000}
+.ph-btn-label{font-size:13px;font-weight:700;letter-spacing:1px}
+.ph-btn-weeks{font-family:'DM Sans';font-size:9px;margin-top:2px;opacity:.8}
+.phase-pane{display:none}.phase-pane.active{display:block}
+
+/* WEEK SELECTOR */
+.week-sel{display:flex;gap:5px;margin-bottom:14px;overflow-x:auto;padding-bottom:4px;flex-wrap:nowrap}
+.wk-btn{padding:7px 10px;background:var(--card2);border:1px solid var(--border);border-radius:2px;color:#555;cursor:pointer;font-size:11px;font-weight:700;letter-spacing:.5px;white-space:nowrap;transition:all .15s;flex-shrink:0;font-family:'DM Sans'}
+.wk-btn.active{color:#000}
+
+/* WEEK HEADER */
+.week-header{border-radius:2px;padding:14px;margin-bottom:12px;border:1px solid;border-left:4px solid}
+.wk-title{font-size:clamp(18px,5vw,28px);font-weight:700;letter-spacing:2px}
+.wk-sub{font-family:'DM Sans';font-size:12px;color:var(--muted);margin-top:3px}
+.wk-focus{font-family:'DM Sans';font-size:11px;color:#555;margin-top:8px;line-height:1.5;padding-top:8px;border-top:1px solid var(--border)}
+
+/* DAY TABS */
+.day-tabs{display:flex;gap:5px;margin-bottom:12px;overflow-x:auto;padding-bottom:2px}
+.day-tab-btn{padding:8px 12px;background:var(--card2);border:1px solid var(--border);border-radius:2px;color:#555;cursor:pointer;font-size:12px;font-weight:700;letter-spacing:.5px;white-space:nowrap;transition:all .15s;flex-shrink:0}
+.day-tab-btn.active{color:#000}
+.day-pane{display:none}.day-pane.active{display:block}
+
+/* SESSION TOGGLE */
+.sess-toggle{display:flex;gap:6px;margin-bottom:12px}
+.sess-btn{flex:1;padding:10px;border-radius:2px;font-size:clamp(9px,2.5vw,11px);font-weight:700;letter-spacing:.5px;border:1px solid;cursor:pointer;font-family:'Oswald';transition:all .15s}
+.sess-content{display:none}.sess-content.active{display:block}
+
+/* EXERCISE CARDS */
+.ex-list{display:flex;flex-direction:column;gap:5px;margin-bottom:10px}
+.ex-card{background:var(--card);border-top:1px solid var(--border);border-right:1px solid var(--border);border-bottom:1px solid var(--border);border-left:3px solid #222;border-radius:0 2px 2px 0;overflow:hidden;cursor:pointer;transition:border-left-color .1s}
+.ex-top{padding:11px 12px;display:flex;align-items:center;gap:10px}
+.ex-num{width:26px;height:26px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0;border-radius:2px;border:1px solid #2a2a2a;background:#161616;color:#555;transition:all .15s}
+.ex-info{flex:1;min-width:0}
+.ex-name{font-size:14px;font-weight:600;letter-spacing:.5px}
+.ex-sets{font-family:'DM Sans';font-size:11px;color:var(--dim);margin-top:1px}
+.ex-right{display:flex;flex-direction:column;align-items:flex-end;gap:3px;flex-shrink:0}
+.ex-arrow{color:#333;font-size:12px}
+.mod-badge{font-family:'DM Sans';font-size:9px;padding:2px 6px;border-radius:10px;border:1px solid;font-weight:600}
+.ex-body{display:none;padding:0 12px 12px 48px;border-top:1px solid #161616}
+.ex-body.open{display:block}
+.det-row{margin-top:10px}
+.det-lbl{font-size:9px;font-weight:600;letter-spacing:2px;margin-bottom:4px;font-family:'DM Sans'}
+.det-txt{font-family:'DM Sans';font-size:12px;color:#bbb;line-height:1.6}
+.det-tip{font-family:'DM Sans';font-size:12px;color:#F59E0B;line-height:1.5;font-style:italic}
+.yt-link{display:inline-flex;align-items:center;gap:6px;margin-top:8px;background:#1a0000;border:1px solid #FF0000aa;padding:6px 12px;border-radius:2px;font-family:'DM Sans';font-size:11px;color:#FF4444;text-decoration:none;font-weight:600;transition:all .15s}
+.yt-link:hover{background:#2a0000;color:#ff6666}
+.yt-icon{font-size:14px}
+
+/* FINISHER */
+.finisher{border:2px solid;border-radius:2px;padding:12px 14px;margin-top:8px}
+.fin-lbl{font-size:10px;font-weight:700;letter-spacing:2px;margin-bottom:5px}
+.fin-txt{font-family:'DM Sans';font-size:12px;color:#ddd;line-height:1.5}
+
+/* EVENING */
+.eve-card{background:var(--card);border:1px solid var(--border);border-left:3px solid;border-radius:0 2px 2px 0;padding:11px 12px;margin-bottom:5px}
+.eve-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.eve-name{font-size:13px;font-weight:600;letter-spacing:.5px}
+.eve-detail{font-family:'DM Sans';font-size:11px;color:var(--muted);margin-top:3px;line-height:1.5}
+.eve-badge{padding:3px 8px;border-radius:2px;font-family:'DM Sans';font-size:10px;white-space:nowrap;flex-shrink:0;border:1px solid}
+
+/* PROGRESS TRACKER */
+.tracker-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px;margin-bottom:14px}
+.tracker-card{background:var(--card);border:1px solid var(--border);border-radius:2px;padding:12px;text-align:center}
+.tracker-val{font-size:22px;font-weight:700}
+.tracker-lbl{font-family:'DM Sans';font-size:10px;color:var(--muted);margin-top:2px;letter-spacing:1px}
+.progress-bar-wrap{background:#1a1a1a;border-radius:2px;height:6px;margin-top:6px;overflow:hidden}
+.progress-bar{height:100%;border-radius:2px;transition:width .5s ease}
+
+/* ROADMAP TIMELINE */
+.timeline{position:relative;padding-left:24px}
+.timeline::before{content:'';position:absolute;left:8px;top:0;bottom:0;width:2px;background:var(--border)}
+.tl-item{position:relative;margin-bottom:16px}
+.tl-dot{position:absolute;left:-20px;top:4px;width:12px;height:12px;border-radius:2px;border:2px solid;background:var(--bg)}
+.tl-content{background:var(--card);border:1px solid var(--border);border-radius:2px;padding:12px}
+.tl-week{font-family:'DM Sans';font-size:9px;color:var(--muted);letter-spacing:2px;margin-bottom:3px}
+.tl-title{font-size:16px;font-weight:700;letter-spacing:1px}
+.tl-body{font-family:'DM Sans';font-size:11px;color:var(--muted);margin-top:6px;line-height:1.6}
+.tl-milestones{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+.milestone{font-family:'DM Sans';font-size:10px;padding:3px 8px;border-radius:10px;border:1px solid}
+
+/* WARMUP BOX */
+.warmup-box{background:var(--card);border:1px solid var(--border);border-radius:2px;padding:11px;margin-bottom:10px}
+.wu-lbl{font-size:10px;font-weight:700;letter-spacing:2px;color:var(--dim);margin-bottom:7px;font-family:'DM Sans'}
+.wu-tags{display:flex;flex-wrap:wrap;gap:5px}
+.wu-tag{font-family:'DM Sans';background:#161616;border:1px solid #252525;padding:4px 8px;border-radius:2px;font-size:10px;color:#999}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.fade{animation:fadeUp .2s ease forwards}
+@media(max-width:400px){.tracker-grid{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+
+<div id="header">
+  <div class="hero-eye">PROGRESSIVE PROGRAM · WEEK 1 TO TARGET PHYSIQUE</div>
+  <div class="hero-main">CREED</div>
+  <div class="hero-sub">PROGRESSION SYSTEM</div>
+  <div class="hero-desc">Start where you are · Build week by week · Every rep shown · Links to see every exercise</div>
+  <div class="phase-pills">
+    <div class="pill" style="color:#E8C84A;border-color:rgba(232,200,74,.3);background:rgba(232,200,74,.08)">Phase 1: Weeks 1-4 · Foundation</div>
+    <div class="pill" style="color:#4A9FE0;border-color:rgba(74,159,224,.3);background:rgba(74,159,224,.08)">Phase 2: Weeks 5-10 · Build</div>
+    <div class="pill" style="color:#50C878;border-color:rgba(80,200,120,.3);background:rgba(80,200,120,.08)">Phase 3: Weeks 11-18 · Push</div>
+    <div class="pill" style="color:#FF6B35;border-color:rgba(255,107,53,.3);background:rgba(255,107,53,.08)">Phase 4: Weeks 19-26+ · Elite</div>
+  </div>
+</div>
+
+<div id="main-tabs">
+  <button class="tab-btn active" onclick="switchTab('program')">💪 PROGRAM</button>
+  <button class="tab-btn" onclick="switchTab('timeline')">📈 TIMELINE</button>
+  <button class="tab-btn" onclick="switchTab('exercises')">🎥 EXERCISE GUIDE</button>
+  <button class="tab-btn" onclick="switchTab('tracker')">✅ TRACKER</button>
+</div>
+
+<div id="content">
+
+<!-- PROGRAM TAB -->
+<div id="tab-program" class="tab-pane active">
+  <div class="info-bar"><strong style="color:#E8C84A">How to use:</strong> Select your current phase → select your week → follow the exact sets, reps, and rest shown. Tap any exercise to see how-to and the YouTube demo link.</div>
+  <div class="phase-sel" id="phase-sel"></div>
+  <div id="phase-panes"></div>
+</div>
+
+<!-- TIMELINE TAB -->
+<div id="tab-timeline" class="tab-pane">
+  <div class="info-bar">Your complete journey from Day 1 to the target physique. What you'll be doing and feeling at every stage.</div>
+  <div class="timeline" id="timeline-content"></div>
+</div>
+
+<!-- EXERCISE GUIDE TAB -->
+<div id="tab-exercises" class="tab-pane">
+  <div class="info-bar"><strong style="color:#E8C84A">Every exercise</strong> in your program with a YouTube demo link. Tap the red button to watch the exact technique before you do it.</div>
+  <div id="ex-guide-content"></div>
+</div>
+
+<!-- TRACKER TAB -->
+<div id="tab-tracker" class="tab-pane">
+  <div class="info-bar">Track your weekly progress. Update these numbers every Monday morning.</div>
+  <div class="tracker-grid" id="tracker-grid"></div>
+  <div style="background:var(--card);border:1px solid var(--border);border-radius:2px;padding:14px;margin-bottom:14px">
+    <div style="font-size:16px;font-weight:700;letter-spacing:1px;color:var(--gold);margin-bottom:12px">📊 WHAT TO TRACK WEEKLY</div>
+    <div id="tracking-tips"></div>
+  </div>
+  <div style="background:var(--card);border:1px solid var(--border);border-left:3px solid var(--green);border-radius:0 2px 2px 0;padding:14px">
+    <div style="font-size:14px;font-weight:700;letter-spacing:1px;color:var(--green);margin-bottom:8px">✓ WEEKLY CHECKLIST</div>
+    <div id="weekly-check"></div>
+  </div>
+</div>
+
+</div>
+
+<script>
+// ─── DATA ────────────────────────────────────────────────────────────────────
+
+const PHASE_COLORS = ['#E8C84A','#4A9FE0','#50C878','#FF6B35'];
+
+// Exercise YouTube links - real search links for each exercise
+const YT = {
+  'Knee Push-Ups': 'https://www.youtube.com/results?search_query=knee+push+ups+proper+form',
+  'Incline Push-Ups': 'https://www.youtube.com/results?search_query=incline+push+ups+form+tutorial',
+  'Standard Push-Ups': 'https://www.youtube.com/results?search_query=perfect+push+up+form+tutorial',
+  'Wide Push-Ups': 'https://www.youtube.com/results?search_query=wide+grip+push+ups+form',
+  'Decline Push-Ups': 'https://www.youtube.com/results?search_query=decline+push+ups+tutorial',
+  'Pike Push-Ups': 'https://www.youtube.com/results?search_query=pike+push+ups+shoulders+tutorial',
+  'Diamond Push-Ups': 'https://www.youtube.com/results?search_query=diamond+push+ups+triceps+form',
+  'Explosive Push-Ups': 'https://www.youtube.com/results?search_query=explosive+plyometric+push+ups+tutorial',
+  'Clap Push-Ups': 'https://www.youtube.com/results?search_query=clap+push+ups+tutorial+form',
+  'Tricep Dips Chair': 'https://www.youtube.com/results?search_query=tricep+dips+chair+proper+form',
+  'Pseudo Planche Lean': 'https://www.youtube.com/results?search_query=pseudo+planche+lean+tutorial',
+  'Push-Up to T-Rotation': 'https://www.youtube.com/results?search_query=push+up+T+rotation+form',
+  'Doorframe Rows': 'https://www.youtube.com/results?search_query=doorframe+rows+no+equipment+back+exercise',
+  'Superman Hold': 'https://www.youtube.com/results?search_query=superman+hold+exercise+lower+back',
+  'Reverse Snow Angels': 'https://www.youtube.com/results?search_query=reverse+snow+angels+back+exercise',
+  'Table Inverted Rows': 'https://www.youtube.com/results?search_query=inverted+rows+under+table+back',
+  'Towel Bicep Curl 21s': 'https://www.youtube.com/results?search_query=21s+bicep+curls+tutorial',
+  'Towel Hammer Curl': 'https://www.youtube.com/results?search_query=hammer+curls+form+tutorial',
+  'Floor Y-T-W Raises': 'https://www.youtube.com/results?search_query=Y+T+W+raises+floor+back+exercise',
+  'Hollow Body Hold': 'https://www.youtube.com/results?search_query=hollow+body+hold+ab+exercise+tutorial',
+  'Plank Hold': 'https://www.youtube.com/results?search_query=perfect+plank+form+tutorial',
+  'V-Ups': 'https://www.youtube.com/results?search_query=V+ups+ab+exercise+form',
+  'Bicycle Crunches': 'https://www.youtube.com/results?search_query=bicycle+crunches+proper+form',
+  'Leg Raises': 'https://www.youtube.com/results?search_query=lying+leg+raises+lower+abs+form',
+  'Russian Twists': 'https://www.youtube.com/results?search_query=russian+twists+obliques+form',
+  'Dead Bug': 'https://www.youtube.com/results?search_query=dead+bug+exercise+core+tutorial',
+  'Side Plank Hip Dip': 'https://www.youtube.com/results?search_query=side+plank+hip+dips+obliques',
+  'Glute Bridges': 'https://www.youtube.com/results?search_query=glute+bridge+form+tutorial',
+  'Single Leg Glute Bridge': 'https://www.youtube.com/results?search_query=single+leg+glute+bridge+tutorial',
+  'Reverse Lunges': 'https://www.youtube.com/results?search_query=reverse+lunges+proper+form+knee+friendly',
+  'Sumo Squats': 'https://www.youtube.com/results?search_query=sumo+squat+form+tutorial',
+  'Hip Hinge Good Morning': 'https://www.youtube.com/results?search_query=good+morning+exercise+hip+hinge+tutorial',
+  'Lateral Steps': 'https://www.youtube.com/results?search_query=lateral+band+walk+hip+abductor+exercise',
+  'Calf Raises': 'https://www.youtube.com/results?search_query=calf+raises+proper+form+tutorial',
+  'Burpees': 'https://www.youtube.com/results?search_query=burpees+proper+form+tutorial+beginners',
+  'Bear Crawl': 'https://www.youtube.com/results?search_query=bear+crawl+exercise+form+tutorial',
+  'Mountain Climbers': 'https://www.youtube.com/results?search_query=mountain+climbers+proper+form',
+  'Inchworm Push-Up': 'https://www.youtube.com/results?search_query=inchworm+push+up+exercise+tutorial',
+  'Jumping Jacks': 'https://www.youtube.com/results?search_query=jumping+jacks+proper+form',
+  'High Knees': 'https://www.youtube.com/results?search_query=high+knees+running+in+place+form',
+};
+
+// All exercises with description and how-to
+const ALL_EXERCISES = [
+  {cat:'PUSH / CHEST / SHOULDERS',color:'#E8C84A',list:[
+    {n:'Knee Push-Ups',how:'On hands and knees, hands shoulder-width. Lower chest toward floor keeping body straight from knees to head. Push back up. Great starting point.',tip:'Master this before moving to standard push-ups. Get 3x15 comfortable first.',yt:'Knee Push-Ups'},
+    {n:'Incline Push-Ups',how:'Hands on counter, chair, or couch. Body straight. Lower chest to surface. Push back up. Easier than floor push-ups but harder than knee.',tip:'Perfect bridge between knee push-ups and full push-ups.',yt:'Incline Push-Ups'},
+    {n:'Standard Push-Ups',how:'Hands shoulder-width, body rigid head to heels. Lower chest all the way to floor. Explode up. Squeeze chest at top.',tip:'Chest must touch floor every rep. Slow down, fast up.',yt:'Standard Push-Ups'},
+    {n:'Wide Push-Ups',how:'Hands 6-8 inches wider than shoulders. Elbows flare 45°. Lower chest to floor. Squeeze chest at top.',tip:'Builds the outer chest sweep most visible shirtless.',yt:'Wide Push-Ups'},
+    {n:'Decline Push-Ups',how:'Feet elevated on chair 18-24 inches. Hands on floor. Lower chest to floor. Drive up powerfully.',tip:'Upper chest makes chest look full from all angles.',yt:'Decline Push-Ups'},
+    {n:'Pike Push-Ups',how:'Hips pushed high like downward dog. Bend elbows lowering crown of head toward floor. Push back up hard.',tip:'Best bodyweight shoulder builder. Builds round shoulder caps.',yt:'Pike Push-Ups'},
+    {n:'Diamond Push-Ups',how:'Hands form diamond shape under chest. Elbows brush ribs throughout. Lower nose to hands. Push up.',tip:'Thick triceps make arms look jacked from every angle.',yt:'Diamond Push-Ups'},
+    {n:'Explosive Push-Ups',how:'Lower controlled. Explode up so hard hands briefly leave floor. Land soft with slightly bent elbows.',tip:'Speed exercise. Builds explosive upper body power and fast twitch muscle.',yt:'Explosive Push-Ups'},
+    {n:'Clap Push-Ups',how:'Explosive push-up where you clap hands together before landing back on floor.',tip:'Pure upper body explosion. Work up to this from explosive push-ups.',yt:'Clap Push-Ups'},
+    {n:'Tricep Dips Chair',how:'Hands on chair edge behind you, fingers forward, legs extended. Lower until elbows 90°. Drive up through palms.',tip:'Full extension at top. Full depth at bottom. No partial reps.',yt:'Tricep Dips Chair'},
+    {n:'Pseudo Planche Lean',how:'In push-up position lean entire body forward until shoulders over or past hands. Hold position.',tip:'One of the hardest chest and front delt exercises possible with bodyweight.',yt:'Pseudo Planche Lean'},
+    {n:'Push-Up to T-Rotation',how:'Do push-up. At top rotate body opening one arm to ceiling. Hold 1 second. Return. Alternate sides.',tip:'Builds rotational power that translates to everything athletic.',yt:'Push-Up to T-Rotation'},
+  ]},
+  {cat:'PULL / BACK / BICEPS',color:'#4A9FE0',list:[
+    {n:'Doorframe Rows',how:'Stand in doorframe. Grip both sides at chest height. Walk feet toward door and lean back 45°. Pull chest to door. Lower in 3 counts.',tip:'The #1 no-equipment back exercise. Feet closer = harder.',yt:'Doorframe Rows'},
+    {n:'Superman Hold',how:'Lie face down. Simultaneously lift arms, chest, and legs off floor. Hold 2 seconds. Squeeze glutes hard.',tip:'Builds lower back strength and posture.',yt:'Superman Hold'},
+    {n:'Reverse Snow Angels',how:'Lie face down, arms at sides off floor. Move arms in snow angel motion keeping them elevated entire time.',tip:'Hits the traps and rhomboids — the thick upper back muscles.',yt:'Reverse Snow Angels'},
+    {n:'Table Inverted Rows',how:'Lie under sturdy table. Grip edge. Body straight. Pull chest to table. Lower slow.',tip:'Closest thing to a real row with no equipment.',yt:'Table Inverted Rows'},
+    {n:'Towel Bicep Curl 21s',how:'Towel under foot. 7 reps bottom half (0-90°). 7 top half. 7 full reps. No rest between.',tip:'Best bicep builder with no equipment. Real pump and growth.',yt:'Towel Bicep Curl 21s'},
+    {n:'Towel Hammer Curl',how:'Towel under foot. Keep palm facing inward the entire time. Curl up. Squeeze 1s at top. Lower in 3 counts.',tip:'Neutral grip targets brachialis — makes arms look thicker.',yt:'Towel Hammer Curl'},
+    {n:'Floor Y-T-W Raises',how:'Face down. Raise arms to Y shape and hold 2s. Then T shape hold 2s. Then W shape hold 2s. That is 1 rep.',tip:'Three positions hit different back muscles. Essential for shoulder health.',yt:'Floor Y-T-W Raises'},
+  ]},
+  {cat:'ABS / CORE',color:'#E84545',list:[
+    {n:'Hollow Body Hold',how:'On back, arms overhead. Press lower back into floor hard. Lift arms, head, and legs just off floor. Hold.',tip:'Single most effective abs exercise. Lower back flat the entire time.',yt:'Hollow Body Hold'},
+    {n:'Plank Hold',how:'Forearms on floor, elbows under shoulders. Body straight. Squeeze abs, glutes, and quads simultaneously.',tip:'Full body effort simultaneously. 60 seconds builds serious core.',yt:'Plank Hold'},
+    {n:'V-Ups',how:'Lie flat, arms overhead. Raise arms and legs simultaneously meeting fingertips to toes at top. Lower controlled.',tip:'Full range every rep. Builds the lower ab blocks.',yt:'V-Ups'},
+    {n:'Bicycle Crunches',how:'On back, hands behind head. Bring elbow to opposite knee while extending other leg fully. Slow and controlled.',tip:'SLOW. 2 full seconds per rep. Slow reps build the oblique lines.',yt:'Bicycle Crunches'},
+    {n:'Leg Raises',how:'On back, legs straight. Raise to 90°. Lower very slowly over 4 full counts. Do not touch floor.',tip:'Lower SLOWLY over 4 counts. Eccentric is where lower abs develop.',yt:'Leg Raises'},
+    {n:'Russian Twists',how:'Seated, lean back 45°, feet elevated. Rotate fully side to side touching floor each rep.',tip:'Feet elevated makes it 2x harder. Builds the oblique V-shape.',yt:'Russian Twists'},
+    {n:'Dead Bug',how:'On back, arms up, knees 90°. Extend opposite arm and leg toward floor slowly. Return. Alternate.',tip:'Lower back stays pressed to floor THE ENTIRE TIME.',yt:'Dead Bug'},
+    {n:'Side Plank Hip Dip',how:'Side plank position. Dip hip toward floor. Drive back up above body line. That is 1 rep.',tip:'Builds oblique definition that frames the six pack.',yt:'Side Plank Hip Dip'},
+  ]},
+  {cat:'LEGS (KNEE FRIENDLY)',color:'#50C878',list:[
+    {n:'Glute Bridges',how:'On back, knees bent, feet flat. Drive hips up through heels squeezing glutes. Hold 2s. Lower in 3 counts.',tip:'Squeeze glutes HARD at top. Primary knee-protection exercise.',yt:'Glute Bridges'},
+    {n:'Single Leg Glute Bridge',how:'One leg extended straight. Drive through planted heel only. Keep hips level. 2s hold at top.',tip:'2x the glute activation. Builds hamstring strength protecting the knee.',yt:'Single Leg Glute Bridge'},
+    {n:'Reverse Lunges',how:'Stand tall. Step one foot back. Lower rear knee toward floor. Push through front heel to return.',tip:'Step BACKWARD — much easier on knees than forward lunges.',yt:'Reverse Lunges'},
+    {n:'Sumo Squats',how:'Feet wide, toes 45° out. Sit straight down keeping torso upright. Drive through heels. Squeeze at top.',tip:'Wide stance distributes load away from knee.',yt:'Sumo Squats'},
+    {n:'Hip Hinge Good Morning',how:'Feet hip-width. Soft knee bend. Push hips back keeping back straight. Feel hamstrings stretch. Drive hips forward.',tip:'Most important movement for knee health. Builds posterior chain.',yt:'Hip Hinge Good Morning'},
+    {n:'Lateral Steps',how:'Slight squat position. Step sideways maintaining depth. 20 steps right, 20 left. Stay low.',tip:'Builds hip abductors that stabilize knees. Directly reduces knee pain.',yt:'Lateral Steps'},
+    {n:'Calf Raises',how:'Stand on edge of step. Rise up on toes fully. Lower heel below step level. Slow controlled.',tip:'Slow up, pause at top, slow down. Builds thick calves.',yt:'Calf Raises'},
+  ]},
+  {cat:'FULL BODY / CONDITIONING',color:'#FF6B35',list:[
+    {n:'Burpees',how:'Stand → hands down → step/jump feet back → push-up → step/jump feet in → jump up with arms overhead.',tip:'Step back instead of jumping to protect knees while building up.',yt:'Burpees'},
+    {n:'Bear Crawl',how:'Hands and feet on floor, knees hovering 1 inch. Move opposite arm and foot forward. Keep hips low.',tip:'Core tight, knees hovering. Builds total body coordination.',yt:'Bear Crawl'},
+    {n:'Mountain Climbers',how:'Push-up position. Alternate driving knees rapidly to chest. Keep hips level.',tip:'Faster = more cardio. Slower = more core.',yt:'Mountain Climbers'},
+    {n:'Inchworm Push-Up',how:'Stand. Bend to floor. Walk hands out to plank. Push-up. Walk feet to hands. Stand.',tip:'Combines hamstring flexibility, core, and push strength.',yt:'Inchworm Push-Up'},
+    {n:'Jumping Jacks',how:'Stand with feet together, arms at sides. Jump feet out while raising arms overhead. Return.',tip:'Great warm-up and low-impact cardio option.',yt:'Jumping Jacks'},
+    {n:'High Knees',how:'Run in place driving knees up to hip height with each step. Pump arms hard.',tip:'Drive knees to hip height every rep. Arm drive matters.',yt:'High Knees'},
+  ]},
+];
+
+// PHASES AND WEEKS DATA
+const PHASES = [
+  {
+    name:'PHASE 1',label:'FOUNDATION',weeks:'Weeks 1-4',color:'#E8C84A',
+    desc:'Start where you actually are. Build the habit. Master the movements. Every session completed is a win.',
+    weeks_data:[
+      {
+        week:1,title:'JUST SHOW UP',color:'#E8C84A',
+        focus:'Goal: Finish every session. Reps do not matter yet. Form matters. Survival matters.',
+        days:[
+          {day:'MON',label:'CHEST & SHOULDERS',color:'#E8C84A',
+           morning:{title:'Morning — Push (Beginner)',dur:'30-35 min',
+            warmup:['Arm circles x10 each direction','Wall chest stretch 20s each','5 very slow push-ups to feel the movement'],
+            exercises:[
+              {n:'Knee Push-Ups',s:'3',r:'8-10',rest:'90s',m:'Chest',mod:'BEGINNER',how:'On hands and knees. Lower chest toward floor. Push up. Master this first.',tip:'Get comfortable here before floor push-ups. No rush.'},
+              {n:'Incline Push-Ups',s:'3',r:'8',rest:'90s',m:'Chest + Shoulders',mod:'BEGINNER',how:'Hands on chair or counter. Body straight. Lower chest to surface. Push up.',tip:'The higher your hands the easier. Start with counter height.'},
+              {n:'Pike Push-Ups',s:'3',r:'6-8',rest:'90s',m:'Shoulders',mod:'',how:'Hips high like downward dog. Lower head toward floor. Push back up.',tip:'Very hard at first. 6 reps is a great start.'},
+              {n:'Tricep Dips Chair',s:'3',r:'8-10',rest:'90s',m:'Triceps',mod:'',how:'Hands on chair behind you. Lower until elbows 90°. Push back up.',tip:'Bend knees if legs extended is too hard.'},
+            ],
+            finisher:'5 minute rest then: 20 knee push-ups total any way you can'},
+           evening:{title:'Evening — Easy Cardio',dur:'20 min',exercises:[
+            {p:'Walk at comfortable pace',t:'10 min',d:'Just move. Do not push it. Get the blood flowing.'},
+            {p:'Light jog for 30s then walk 90s',t:'8 min',d:'3-4 intervals. Stop if you need to. This is week 1.'},
+            {p:'Stretch — chest and shoulders',t:'2 min',d:'Doorframe chest stretch 30s each side. Cross-body shoulder 30s each.'},
+           ]}},
+          {day:'TUE',label:'BACK & BICEPS',color:'#4A9FE0',
+           morning:{title:'Morning — Pull (Beginner)',dur:'30 min',
+            warmup:['Cat-cow stretch x10','Arm swings x20','Superman holds x5 slow'],
+            exercises:[
+              {n:'Doorframe Rows',s:'3',r:'8-10',rest:'90s',m:'Back',mod:'',how:'Grip doorframe, lean back, pull chest to door. Start with small lean angle.',tip:'Start standing more upright. As you get stronger lean further back.'},
+              {n:'Superman Hold',s:'3',r:'10',rest:'60s',m:'Lower Back',mod:'',how:'Lie face down. Lift arms, chest, legs. Hold 2s. Lower.',tip:'Focus on squeezing glutes at the top.'},
+              {n:'Reverse Snow Angels',s:'3',r:'10',rest:'60s',m:'Back',mod:'',how:'Face down. Arms at sides off floor. Move in snow angel motion.',tip:'Keep arms elevated the entire time.'},
+              {n:'Towel Bicep Curl 21s',s:'2',r:'21 (7+7+7)',rest:'90s',m:'Biceps',mod:'',how:'Towel under foot. 7 bottom half, 7 top half, 7 full. No rest between.',tip:'Use light tension first week. Feel the bicep working.'},
+            ],
+            finisher:'3 rounds: 10 doorframe rows + 10 supermans. 30s rest between.'},
+           evening:{title:'Evening — HIIT Intro',dur:'20 min',exercises:[
+            {p:'Jumping jacks',t:'30s on / 30s off x4',d:'Full range. Take your time. Stop if needed.'},
+            {p:'High knees',t:'20s on / 40s off x4',d:'Drive knees up. Pump arms. 20 seconds only week 1.'},
+            {p:'Rest and stretch',t:'5 min',d:'Hip flexor 30s each. Hamstring 30s each.'},
+           ]}},
+          {day:'WED',label:'ABS & CORE',color:'#E84545',
+           morning:{title:'Morning — Core Intro',dur:'30 min',
+            warmup:['Cat-cow x10','Pelvic tilts x15','Hip circles x15 each'],
+            exercises:[
+              {n:'Plank Hold',s:'3',r:'20-30s',rest:'60s',m:'Full Core',mod:'BEGINNER',how:'Forearms on floor. Body straight. Hold. Drop to knees if needed.',tip:'20 seconds is a great start. Build 5s each week.'},
+              {n:'Dead Bug',s:'3',r:'8 each side',rest:'60s',m:'Deep Core',mod:'',how:'On back, arms up, knees 90°. Extend opposite arm and leg slowly. Return.',tip:'Lower back stays flat on floor the entire time.'},
+              {n:'Bicycle Crunches',s:'3',r:'10 each side',rest:'60s',m:'Obliques',mod:'',how:'On back, hands behind head. Elbow to opposite knee slowly. Extend other leg.',tip:'SLOW. Each rep takes 2 full seconds.'},
+              {n:'Glute Bridges',s:'3',r:'15',rest:'45s',m:'Glutes',mod:'',how:'On back, knees bent. Drive hips up squeezing glutes. Hold 2s.',tip:'This also counts as your leg work today.'},
+            ],
+            finisher:'2 min: alternating plank hold 20s → rest 10s as many rounds as possible'},
+           evening:{title:'Evening — Walk + Stretch',dur:'25 min',exercises:[
+            {p:'Walk at easy pace',t:'15 min',d:'Recovery walk. Keep moving. Light is fine.'},
+            {p:'Full body stretch',t:'10 min',d:'Hip flexors 45s each + hamstrings 45s each + chest doorframe 30s each + childs pose 60s'},
+           ]}},
+          {day:'THU',label:'LEGS + SPEED',color:'#50C878',
+           morning:{title:'Morning — Legs Intro (Knee Safe)',dur:'30 min',
+            warmup:['Hip circles x15 each','Glute bridges x10 slow','Ankle circles x20 each'],
+            exercises:[
+              {n:'Glute Bridges',s:'4',r:'20',rest:'45s',m:'Glutes',mod:'',how:'On back. Drive hips up. Hold 2s. Lower slow.',tip:'Foundation of knee safety. Do these every day.'},
+              {n:'Sumo Squats',s:'3',r:'12',rest:'60s',m:'Legs',mod:'',how:'Feet wide, toes out. Sit down keeping torso upright. Drive through heels.',tip:'Wide stance is easier on your knees.'},
+              {n:'Reverse Lunges',s:'3',r:'8 each leg',rest:'60s',m:'Quads + Glutes',mod:'',how:'Step backward. Lower rear knee toward floor. Push through front heel.',tip:'REVERSE only. Step back, not forward.'},
+              {n:'Calf Raises',s:'3',r:'20',rest:'30s',m:'Calves',mod:'',how:'On edge of step. Rise up fully. Lower heel below step. Slow.',tip:'Hold wall for balance if needed.'},
+            ],
+            finisher:'50 glute bridges total as fast as possible with good form'},
+           evening:{title:'Evening — Speed Intro',dur:'20 min',exercises:[
+            {p:'Walk warm-up',t:'5 min',d:'Easy pace. Ankle rolls and arm swings while walking.'},
+            {p:'Walk fast / jog short intervals',t:'10 min',d:'Walk 2 min → jog 30 seconds → walk 2 min → jog 30 seconds × 3. Do not overdo it week 1.'},
+            {p:'Cool down walk',t:'5 min',d:'Slow down. Deep breathing. You finished week 1 day 4.'},
+           ]}},
+          {day:'FRI',label:'FULL BODY',color:'#FF6B35',
+           morning:{title:'Morning — Full Body Intro',dur:'35 min',
+            warmup:['30 jumping jacks','10 arm swings each direction','Hip circles x15'],
+            exercises:[
+              {n:'Burpees',s:'3',r:'5',rest:'90s',m:'Full Body',mod:'BEGINNER',how:'Stand → step feet back → optional push-up → step feet in → stand up. No jump needed yet.',tip:'5 reps is perfect week 1. Focus on the movement pattern.'},
+              {n:'Mountain Climbers',s:'3',r:'20s',rest:'60s',m:'Core + Cardio',mod:'',how:'Push-up position. Drive knees to chest alternating. Keep hips level.',tip:'Go slow and controlled before going fast.'},
+              {n:'Inchworm Push-Up',s:'3',r:'5',rest:'60s',m:'Full Body',mod:'',how:'Stand. Bend to floor. Walk hands to plank. Push-up. Walk feet to hands. Stand.',tip:'Slow and controlled. Feel every part of the movement.'},
+              {n:'Bear Crawl',s:'3',r:'10 steps',rest:'60s',m:'Full Body',mod:'',how:'Hands and feet, knees hovering 1 inch. Move opposite arm and foot.',tip:'Keep knees hovering. Hips low. Use a hallway.'},
+            ],
+            finisher:'WEEK 1 DONE: 3 rounds of 5 push-ups (any kind) + 10 glute bridges. YOU MADE IT.'},
+           evening:{title:'Evening — Long Walk',dur:'25 min',exercises:[
+            {p:'Long easy walk',t:'20 min',d:'Celebrate week 1. Walk at easy pace. You did something most people never do.'},
+            {p:'Full stretch',t:'5 min',d:'Chest, hips, hamstrings. Take your time.'},
+           ]}},
+        ]
+      },
+      {
+        week:2,title:'BUILD THE BASE',color:'#E8C84A',
+        focus:'Goal: Add 2-3 reps to every set vs week 1. Move to floor push-ups if knee push-ups feel comfortable.',
+        days:[
+          {day:'MON',label:'CHEST & SHOULDERS',color:'#E8C84A',
+           morning:{title:'Morning — Push Week 2',dur:'35 min',
+            warmup:['Arm circles x15 each','Wall chest stretch 25s each','8 slow push-ups'],
+            exercises:[
+              {n:'Standard Push-Ups',s:'3',r:'8-12',rest:'75s',m:'Chest',mod:'PROGRESSING',how:'Full floor push-ups now if ready. Knee push-ups still fine if not.',tip:'If you can only do 5 real ones, do 5 real then finish set on knees.'},
+              {n:'Wide Push-Ups',s:'3',r:'8-10',rest:'75s',m:'Outer Chest',mod:'',how:'Hands wider. Elbows flare. Lower chest to floor.',tip:'Feel the stretch in your chest at the bottom.'},
+              {n:'Pike Push-Ups',s:'3',r:'8-10',rest:'75s',m:'Shoulders',mod:'',how:'Hips high. Lower head toward floor. Push back up.',tip:'2 more reps than week 1.'},
+              {n:'Tricep Dips Chair',s:'3',r:'12',rest:'75s',m:'Triceps',mod:'',how:'Full depth. Full extension. Add 2 reps from week 1.',tip:'Shoulders down, not shrugged.'},
+            ],
+            finisher:'30 push-ups total (any variation) as fast as possible'},
+           evening:{title:'Evening — Cardio Week 2',dur:'25 min',exercises:[
+            {p:'Jog easy pace',t:'15 min',d:'5 min more than week 1. Walk if you need to.'},
+            {p:'Sprint 20s / Walk 60s',t:'8 min',d:'4-5 intervals. Push a little harder than week 1.'},
+            {p:'Stretch',t:'2 min',d:'Chest and shoulders'},
+           ]}},
+          {day:'TUE',label:'BACK & BICEPS',color:'#4A9FE0',
+           morning:{title:'Morning — Pull Week 2',dur:'35 min',
+            warmup:['Dead hang 15s','Cat-cow x12','Superman x8'],
+            exercises:[
+              {n:'Doorframe Rows',s:'3',r:'12',rest:'75s',m:'Back',mod:'',how:'Lean back a little further than week 1. Pull chest to door.',tip:'More lean = harder. Progress the angle gradually.'},
+              {n:'Superman Hold',s:'4',r:'12',rest:'45s',m:'Lower Back',mod:'',how:'Lift everything. Hold 2s. Squeeze hard.',tip:'Add 1 set and 2 reps from week 1.'},
+              {n:'Table Inverted Rows',s:'3',r:'8-10',rest:'75s',m:'Back + Biceps',mod:'',how:'Under sturdy table. Grip edge. Pull chest to table.',tip:'Body straight the entire time.'},
+              {n:'Towel Bicep Curl 21s',s:'3',r:'21',rest:'75s',m:'Biceps',mod:'',how:'Same as week 1 but add 1 full set.',tip:'Feel the squeeze at the top of each rep.'},
+            ],
+            finisher:'4 rounds: 12 doorframe rows + 12 supermans. 30s rest.'},
+           evening:{title:'Evening — HIIT Week 2',dur:'25 min',exercises:[
+            {p:'Jumping jacks',t:'40s on / 20s off x4',d:'10 more seconds on than week 1.'},
+            {p:'Burpees (step back)',t:'20s on / 40s off x4',d:'Add burpees to the mix. Step back, no jump yet.'},
+            {p:'High knees',t:'30s on / 30s off x4',d:'10 more seconds than week 1.'},
+           ]}},
+          {day:'WED',label:'ABS & CORE',color:'#E84545',
+           morning:{title:'Morning — Core Week 2',dur:'35 min',
+            warmup:['Cat-cow x12','Dead bug x5 each slow','Pelvic tilts x20'],
+            exercises:[
+              {n:'Hollow Body Hold',s:'3',r:'20-25s',rest:'45s',m:'Abs',mod:'',how:'On back, arms overhead. Lower back flat. Lift arms and legs slightly. Hold.',tip:'Start trying this now. Even 10 seconds is progress.'},
+              {n:'Plank Hold',s:'3',r:'35-40s',rest:'45s',m:'Core',mod:'',how:'Add 10-15s from week 1.',tip:'Squeeze everything harder.'},
+              {n:'Bicycle Crunches',s:'3',r:'15 each side',rest:'45s',m:'Obliques',mod:'',how:'Add 5 reps each side.',tip:'Still slow. 2 seconds per rep.'},
+              {n:'Leg Raises',s:'3',r:'10',rest:'45s',m:'Lower Abs',mod:'',how:'On back. Raise legs to 90°. Lower very slowly over 4 counts.',tip:'The slow lowering is where lower abs are built.'},
+              {n:'Russian Twists',s:'3',r:'15 each side',rest:'45s',m:'Obliques',mod:'',how:'Lean back 45°. Feet can be on floor. Rotate side to side.',tip:'Touch floor each side. Full rotation.'},
+            ],
+            finisher:'8 min: 1 min plank → 1 min bicycle crunches → 1 min leg raises → 1 min rest. Repeat twice.'},
+           evening:{title:'Evening — Run + Flex',dur:'30 min',exercises:[
+            {p:'Jog steady pace',t:'18 min',d:'3 more minutes than week 1. Walk when you need to.'},
+            {p:'Flexibility work',t:'12 min',d:'Hip flexors 45s each + pigeon pose 45s each + hamstrings 45s each + childs pose 60s'},
+           ]}},
+          {day:'THU',label:'LEGS + SPEED',color:'#50C878',
+           morning:{title:'Morning — Legs Week 2',dur:'35 min',
+            warmup:['Hip circles x20','Glute bridges x15 slow','Leg swings x12 each'],
+            exercises:[
+              {n:'Glute Bridges',s:'4',r:'25',rest:'30s',m:'Glutes',mod:'',how:'Add 5 reps. Same 2s hold at top.',tip:'Squeeze harder at top.'},
+              {n:'Single Leg Glute Bridge',s:'3',r:'10 each leg',rest:'45s',m:'Glutes',mod:'',how:'One leg extended. Drive through planted heel.',tip:'Keep hips level throughout.'},
+              {n:'Sumo Squats',s:'3',r:'18',rest:'45s',m:'Legs',mod:'',how:'Add 6 reps. Go a little deeper.',tip:'Chest up. Torso upright the whole time.'},
+              {n:'Reverse Lunges',s:'3',r:'10 each leg',rest:'60s',m:'Quads',mod:'',how:'Add 2 reps each leg.',tip:'Step far enough back that front shin stays vertical.'},
+              {n:'Calf Raises',s:'3',r:'25',rest:'30s',m:'Calves',mod:'',how:'Add 5 reps. Still slow up and down.',tip:'Full range — all the way up, all the way down.'},
+            ],
+            finisher:'Glute burnout: 30 bridges + 15 each single leg + hold 20s'},
+           evening:{title:'Evening — Sprint Week 2',dur:'25 min',exercises:[
+            {p:'Walk + dynamic warm-up',t:'7 min',d:'High knees, butt kicks while walking.'},
+            {p:'Sprint intervals',t:'12 min',d:'30s sprint → 90s walk × 6 rounds. Push each sprint.'},
+            {p:'Cool down + stretch',t:'6 min',d:'Hip flexors and hamstrings.'},
+           ]}},
+          {day:'FRI',label:'FULL BODY',color:'#FF6B35',
+           morning:{title:'Morning — Full Body Week 2',dur:'40 min',
+            warmup:['30 jumping jacks','10 inchworms','Hip circles x20'],
+            exercises:[
+              {n:'Burpees',s:'3',r:'8',rest:'75s',m:'Full Body',mod:'',how:'Step back still fine. Add optional jump at the top.',tip:'3 more reps than week 1. Still step back.'},
+              {n:'Standard Push-Ups',s:'3',r:'10',rest:'60s',m:'Chest',mod:'',how:'Full push-ups. If not ready use incline.',tip:'Quality over quantity every time.'},
+              {n:'Mountain Climbers',s:'3',r:'25s',rest:'45s',m:'Core',mod:'',how:'Drive knees to chest. Keep hips level.',tip:'5 more seconds than week 1.'},
+              {n:'Bear Crawl',s:'3',r:'15 steps',rest:'45s',m:'Full Body',mod:'',how:'5 more steps than week 1. Knees hovering.',tip:'Do not let hips rise up.'},
+              {n:'Glute Bridges',s:'3',r:'20',rest:'30s',m:'Glutes',mod:'',how:'Drive up hard. Hold 2s.',tip:'Finish strong on Friday.'},
+            ],
+            finisher:'WEEK 2 DONE: Max push-ups in 3 minutes (any variation). Write down the number.'},
+           evening:{title:'Evening — Long Jog',dur:'28 min',exercises:[
+            {p:'Jog easy pace',t:'20 min',d:'Longest run of the week. Walk when needed. Try to run more than week 1.'},
+            {p:'Stretch',t:'8 min',d:'Full body. Take your time. Week 2 complete.'},
+           ]}},
+        ]
+      },
+      {
+        week:3,title:'FEEL THE SHIFT',color:'#E8C84A',
+        focus:'Goal: 4 sets on main exercises. Rest dropping to 60s. You should start feeling noticeably stronger.',
+        days:[
+          {day:'MON',label:'CHEST & SHOULDERS',color:'#E8C84A',
+           morning:{title:'Morning — Push Week 3',dur:'42 min',
+            warmup:['Arm circles x20','Wall chest stretch 30s each','10 push-ups activation'],
+            exercises:[
+              {n:'Standard Push-Ups',s:'4',r:'12-15',rest:'60s',m:'Chest',mod:'',how:'4 sets now. Full push-ups. No more knee modification.',tip:'If last 2 reps are hard that is perfect.'},
+              {n:'Wide Push-Ups',s:'4',r:'12',rest:'60s',m:'Outer Chest',mod:'',how:'Add 1 set. Same form.',tip:'Feel the outer chest working.'},
+              {n:'Decline Push-Ups',s:'3',r:'10',rest:'60s',m:'Upper Chest',mod:'',how:'Feet on chair. Hands on floor. Push up.',tip:'Start adding decline push-ups this week.'},
+              {n:'Pike Push-Ups',s:'4',r:'10-12',rest:'60s',m:'Shoulders',mod:'',how:'Add 1 set. Go deeper each rep.',tip:'Head should almost touch floor at bottom.'},
+              {n:'Diamond Push-Ups',s:'3',r:'8-10',rest:'60s',m:'Triceps',mod:'',how:'Hands form diamond. Elbows tight to ribs.',tip:'Start adding diamond push-ups this week.'},
+              {n:'Tricep Dips Chair',s:'4',r:'15',rest:'60s',m:'Triceps',mod:'',how:'Add 3 reps from week 2.',tip:'Full lockout at top.'},
+            ],
+            finisher:'50 total push-ups as fast as possible. Any variation.'},
+           evening:{title:'Evening — Speed Week 3',dur:'30 min',exercises:[
+            {p:'Sprint intervals',t:'18 min',d:'30s sprint → 75s walk × 8 rounds. Running faster and longer.'},
+            {p:'Shoulder burnout',t:'7 min',d:'3 rounds: 15 arm circles each direction + 12 pike push-ups'},
+            {p:'Stretch',t:'5 min',d:'Chest and shoulders full stretch'},
+           ]}},
+          {day:'TUE',label:'BACK & BICEPS',color:'#4A9FE0',
+           morning:{title:'Morning — Pull Week 3',dur:'42 min',
+            warmup:['Dead hang 20s','Cat-cow x15','Superman x10'],
+            exercises:[
+              {n:'Doorframe Rows',s:'4',r:'12-15',rest:'60s',m:'Back',mod:'',how:'Add 1 set. Lean back further.',tip:'Chest should touch door at top of pull.'},
+              {n:'Superman Hold',s:'4',r:'15 x 2s',rest:'30s',m:'Lower Back',mod:'',how:'Add 3 reps. Still hold 2s each.',tip:'Squeeze glutes hard at top.'},
+              {n:'Reverse Snow Angels',s:'4',r:'15',rest:'30s',m:'Back',mod:'',how:'Add 1 set. Hold at top 1s.',tip:'Feel upper back and traps working.'},
+              {n:'Table Inverted Rows',s:'4',r:'12',rest:'60s',m:'Back',mod:'',how:'Add 1 set and 2 reps.',tip:'Try elevating feet on a chair this week.'},
+              {n:'Towel Bicep Curl 21s',s:'3',r:'21',rest:'60s',m:'Biceps',mod:'',how:'Same reps but add more towel tension.',tip:'Squeeze hard at top of each rep.'},
+              {n:'Towel Hammer Curl',s:'3',r:'12 each',rest:'45s',m:'Biceps',mod:'',how:'Palm facing in. Curl. Squeeze. Lower slow.',tip:'Start adding hammer curls this week.'},
+            ],
+            finisher:'4 rounds: 15 rows + 15 supermans + 12 hammer curls each arm. 30s rest.'},
+           evening:{title:'Evening — HIIT Week 3',dur:'28 min',exercises:[
+            {p:'Jumping jacks',t:'40s on / 20s off x4',d:''},
+            {p:'Burpees',t:'30s on / 30s off x4',d:'Add jump at the top if ready.'},
+            {p:'Mountain climbers',t:'40s on / 20s off x4',d:'Drive knees fast.'},
+            {p:'Stretch',t:'8 min',d:'Full flexibility circuit'},
+           ]}},
+          {day:'WED',label:'ABS & CORE',color:'#E84545',
+           morning:{title:'Morning — Core Week 3',dur:'42 min',
+            warmup:['Cat-cow x15','Dead bug x8 each slow','Hip circles x20'],
+            exercises:[
+              {n:'Hollow Body Hold',s:'4',r:'30s',rest:'30s',m:'Abs',mod:'',how:'Add time and set from week 2.',tip:'This is the real abs exercise. Every second counts.'},
+              {n:'Plank Hold',s:'4',r:'50s',rest:'20s',m:'Core',mod:'',how:'Add 10-15s from week 2.',tip:'Squeeze everything simultaneously.'},
+              {n:'V-Ups',s:'3',r:'12',rest:'30s',m:'Abs',mod:'',how:'On back. Raise arms and legs meeting at top.',tip:'Start adding V-ups this week.'},
+              {n:'Bicycle Crunches',s:'4',r:'20 each side',rest:'20s',m:'Obliques',mod:'',how:'Add 5 reps. Still 2 seconds per rep.',tip:'Feel the oblique stretch and contraction.'},
+              {n:'Leg Raises',s:'4',r:'12',rest:'30s',m:'Lower Abs',mod:'',how:'Add 2 reps. Lower slower.',tip:'4 count lowering every rep.'},
+              {n:'Russian Twists',s:'3',r:'20 each side',rest:'20s',m:'Obliques',mod:'',how:'Elevate feet this week.',tip:'Touch floor each side every rep.'},
+              {n:'Dead Bug',s:'3',r:'12 each side',rest:'20s',m:'Core',mod:'',how:'Lower back FLAT. Extend slowly.',tip:'The slowness is the point.'},
+            ],
+            finisher:'10 min gauntlet: 1 min hollow body → 1 min bicycle → 1 min leg raises → 1 min russian twists → 1 min plank. Rest 30s. Repeat.'},
+           evening:{title:'Evening — Run Week 3',dur:'35 min',exercises:[
+            {p:'Steady jog',t:'22 min',d:'Can you hold a conversation? That is the right pace. Week 3 you should run more than you walk.'},
+            {p:'Flexibility',t:'13 min',d:'Hip flexors + pigeon + hamstrings + cobra + childs pose'},
+           ]}},
+          {day:'THU',label:'LEGS + SPEED',color:'#50C878',
+           morning:{title:'Morning — Legs Week 3',dur:'42 min',
+            warmup:['Hip circles x20','Glute bridges x20','Leg swings x15 each'],
+            exercises:[
+              {n:'Glute Bridges',s:'5',r:'25',rest:'30s',m:'Glutes',mod:'',how:'Add 1 set.',tip:'Really drive through heels not toes.'},
+              {n:'Single Leg Glute Bridge',s:'4',r:'15 each',rest:'30s',m:'Glutes',mod:'',how:'Add 5 reps.',tip:'Hips stay level throughout.'},
+              {n:'Sumo Squats',s:'4',r:'20',rest:'45s',m:'Legs',mod:'',how:'Add 1 set and 2 reps.',tip:'Go deeper this week.'},
+              {n:'Reverse Lunges',s:'4',r:'12 each',rest:'45s',m:'Quads',mod:'',how:'Add 1 set and 2 reps.',tip:'Control the descent.'},
+              {n:'Hip Hinge Good Morning',s:'3',r:'15',rest:'30s',m:'Hamstrings',mod:'',how:'Push hips back. Feel hamstrings stretch. Drive hips forward.',tip:'Start adding hip hinges this week.'},
+              {n:'Calf Raises',s:'4',r:'25',rest:'30s',m:'Calves',mod:'',how:'Add 1 set.',tip:'Full range motion every rep.'},
+            ],
+            finisher:'Glute burnout: 40 bridges + 20 each single leg + hold 30s'},
+           evening:{title:'Evening — Sprint Week 3',dur:'30 min',exercises:[
+            {p:'Dynamic warm-up',t:'7 min',d:'High knees, butt kicks, leg swings'},
+            {p:'Sprint intervals',t:'15 min',d:'30s sprint → 60s walk × 8 rounds. Starting to push pace now.'},
+            {p:'Agility work',t:'5 min',d:'Lateral shuffle 10 steps each direction × 5 rounds'},
+            {p:'Stretch',t:'3 min',d:'Hips and hamstrings'},
+           ]}},
+          {day:'FRI',label:'FULL BODY',color:'#FF6B35',
+           morning:{title:'Morning — Full Body Week 3',dur:'45 min',
+            warmup:['30 jumping jacks','10 inchworms','Arm swings x20','Hip circles x20'],
+            exercises:[
+              {n:'Burpees',s:'4',r:'10',rest:'60s',m:'Full Body',mod:'',how:'Jump at the top now if ready. Step back still OK.',tip:'Starting to feel like an athlete now.'},
+              {n:'Standard Push-Ups',s:'4',r:'15',rest:'60s',m:'Chest',mod:'',how:'4 sets. Full push-ups.',tip:'These should feel much easier than week 1.'},
+              {n:'Push-Up to T-Rotation',s:'3',r:'8 each side',rest:'45s',m:'Chest + Core',mod:'',how:'Push-up then rotate opening arm to ceiling.',tip:'Start adding T-rotations this week.'},
+              {n:'Mountain Climbers',s:'4',r:'35s',rest:'30s',m:'Core',mod:'',how:'Drive knees fast. Hips level.',tip:'Add 10s from week 2.'},
+              {n:'Bear Crawl',s:'3',r:'20 steps',rest:'45s',m:'Full Body',mod:'',how:'5 more steps. Stay low.',tip:'Coordination is improving.'},
+            ],
+            finisher:'FIGHT ROUNDS: 2 × 2-minute rounds: max push-ups + max mountain climbers + max burpees. Rest 1 min between.'},
+           evening:{title:'Evening — Long Run Week 3',dur:'33 min',exercises:[
+            {p:'Jog steady',t:'25 min',d:'Longest run yet. More running than walking. You are building real cardiovascular fitness.'},
+            {p:'Full stretch',t:'8 min',d:'Celebrate week 3. You are already a different person than week 1.'},
+           ]}},
+        ]
+      },
+      {
+        week:4,title:'BRIDGE TO FULL PROGRAM',color:'#E8C84A',
+        focus:'Goal: Hit the full program numbers. 5 sets where written. Full rest times. You are ready.',
+        days:[
+          {day:'MON',label:'CHEST & SHOULDERS',color:'#E8C84A',
+           morning:{title:'Morning — Push Week 4 (FULL PROGRAM)',dur:'55 min',
+            warmup:['Arm circles x20 each','Wall chest stretch 30s each','Shoulder rolls x20','10 slow push-ups','Wrist circles x20'],
+            exercises:[
+              {n:'Standard Push-Ups',s:'5',r:'20',rest:'45s',m:'Chest',mod:'FULL PROGRAM',how:'This is it. 5 sets of 20. You have built to this.',tip:'Week 1 you did 3x8. Now you are doing 5x20. That is the work.'},
+              {n:'Wide Push-Ups',s:'4',r:'15',rest:'45s',m:'Outer Chest',mod:'FULL PROGRAM',how:'4 sets of 15. Full program.',tip:''},
+              {n:'Decline Push-Ups',s:'4',r:'12-15',rest:'60s',m:'Upper Chest',mod:'FULL PROGRAM',how:'Feet on chair. Full program numbers.',tip:''},
+              {n:'Pike Push-Ups',s:'5',r:'12',rest:'60s',m:'Shoulders',mod:'FULL PROGRAM',how:'5 sets. Full program.',tip:''},
+              {n:'Explosive Push-Ups',s:'4',r:'8',rest:'90s',m:'Speed',mod:'FULL PROGRAM',how:'Hands leave floor. Full explosion.',tip:'Start adding explosive push-ups this week.'},
+              {n:'Diamond Push-Ups',s:'4',r:'12',rest:'60s',m:'Triceps',mod:'FULL PROGRAM',how:'4 sets of 12.',tip:''},
+              {n:'Tricep Dips Chair',s:'4',r:'20',rest:'45s',m:'Triceps',mod:'FULL PROGRAM',how:'Full program. 4x20.',tip:''},
+              {n:'Pseudo Planche Lean',s:'3',r:'30s hold',rest:'60s',m:'Front Delts',mod:'FULL PROGRAM',how:'Lean forward in push-up position. Hold.',tip:'This is hard. Start adding it now.'},
+            ],
+            finisher:'PYRAMID: 10-9-8-7-6-5-4-3-2-1 push-ups. No extra rest.'},
+           evening:{title:'Evening — Full Program Cardio',dur:'35 min',exercises:[
+            {p:'Sprint intervals',t:'15 min',d:'30s all-out sprint → 90s walk × 7 rounds.'},
+            {p:'Shoulder circuit',t:'10 min',d:'3 rounds: 20 arm circles each direction + 15 pike push-ups + 30s overhead hold'},
+            {p:'Static stretch',t:'10 min',d:'Full chest and shoulder stretch'},
+           ]}},
+          {day:'TUE',label:'BACK & BICEPS',color:'#4A9FE0',
+           morning:{title:'Morning — Pull Week 4 (FULL PROGRAM)',dur:'55 min',
+            warmup:['Dead hang 25s','Cat-cow x15','Superman x10','Shoulder dislocates x10','Neck rolls x10'],
+            exercises:[
+              {n:'Doorframe Rows',s:'5',r:'15',rest:'45s',m:'Back',mod:'FULL PROGRAM',how:'5 sets. Lean back as far as you can.',tip:''},
+              {n:'Superman Hold',s:'5',r:'15 x 2s',rest:'30s',m:'Lower Back',mod:'FULL PROGRAM',how:'5 sets. Full program.',tip:''},
+              {n:'Reverse Snow Angels',s:'4',r:'15',rest:'30s',m:'Back',mod:'FULL PROGRAM',how:'4 sets.',tip:''},
+              {n:'Table Inverted Rows',s:'5',r:'12',rest:'45s',m:'Back',mod:'FULL PROGRAM',how:'Feet elevated. 5 sets.',tip:''},
+              {n:'Towel Bicep Curl 21s',s:'4',r:'21',rest:'60s',m:'Biceps',mod:'FULL PROGRAM',how:'4 sets. Add more tension.',tip:''},
+              {n:'Towel Hammer Curl',s:'4',r:'15 each',rest:'30s',m:'Biceps',mod:'FULL PROGRAM',how:'4 sets of 15.',tip:''},
+              {n:'Floor Y-T-W Raises',s:'3',r:'12 each',rest:'30s',m:'Rear Delts',mod:'FULL PROGRAM',how:'Y, T, W positions. 2s hold each.',tip:'Start adding Y-T-W this week.'},
+            ],
+            finisher:'4 rounds: 15 rows + 15 supermans + 12 curls each arm. 30s rest.'},
+           evening:{title:'Evening — Full HIIT',dur:'35 min',exercises:[
+            {p:'Jumping jacks',t:'40s / 20s rest x4',d:''},
+            {p:'Burpees',t:'30s / 30s rest x4',d:'Full jump at the top.'},
+            {p:'High knees',t:'40s / 20s rest x4',d:''},
+            {p:'Mountain climbers',t:'40s / 20s rest x4',d:''},
+            {p:'Flexibility circuit',t:'10 min',d:'Full flexibility work'},
+           ]}},
+          {day:'WED',label:'ABS & CORE',color:'#E84545',
+           morning:{title:'Morning — Core Week 4 (FULL PROGRAM)',dur:'55 min',
+            warmup:['Cat-cow x15','Dead bug x8 slow','Hip flexors 45s each','Pelvic tilts x20'],
+            exercises:[
+              {n:'Hollow Body Hold',s:'5',r:'40s',rest:'20s',m:'Abs',mod:'FULL PROGRAM',how:'5 sets. 40 seconds each.',tip:''},
+              {n:'Plank Hold',s:'5',r:'60s',rest:'20s',m:'Core',mod:'FULL PROGRAM',how:'60 seconds. 5 sets. Full program.',tip:''},
+              {n:'V-Ups',s:'4',r:'20',rest:'30s',m:'Abs',mod:'FULL PROGRAM',how:'4 sets of 20.',tip:''},
+              {n:'Bicycle Crunches',s:'5',r:'25 each side',rest:'20s',m:'Obliques',mod:'FULL PROGRAM',how:'5 sets. 25 each side.',tip:''},
+              {n:'Leg Raises',s:'5',r:'15',rest:'30s',m:'Lower Abs',mod:'FULL PROGRAM',how:'5 sets. 4-count lower.',tip:''},
+              {n:'Russian Twists',s:'4',r:'30 each side',rest:'20s',m:'Obliques',mod:'FULL PROGRAM',how:'4 sets. Feet elevated.',tip:''},
+              {n:'Dead Bug',s:'4',r:'15 each side',rest:'20s',m:'Core',mod:'FULL PROGRAM',how:'4 sets.',tip:''},
+              {n:'Side Plank Hip Dip',s:'3',r:'15 dips each',rest:'20s',m:'Obliques',mod:'FULL PROGRAM',how:'Start adding hip dips.',tip:''},
+            ],
+            finisher:'Full 10 min gauntlet. You are ready for it now.'},
+           evening:{title:'Evening — Run Week 4',dur:'40 min',exercises:[
+            {p:'Steady jog',t:'25 min',d:'Solid 25 minute run. Walk breaks are shorter and less frequent.'},
+            {p:'Full flexibility',t:'15 min',d:'Complete flexibility circuit. Hip flexors + pigeon + hamstrings + cobra + childs pose'},
+           ]}},
+          {day:'THU',label:'LEGS + SPEED',color:'#50C878',
+           morning:{title:'Morning — Legs Week 4 (FULL PROGRAM)',dur:'55 min',
+            warmup:['Hip circles x20','Glute bridges x20','Leg swings x15','Ankle circles x20'],
+            exercises:[
+              {n:'Glute Bridges',s:'5',r:'30',rest:'30s',m:'Glutes',mod:'FULL PROGRAM',how:'5 sets of 30.',tip:''},
+              {n:'Single Leg Glute Bridge',s:'4',r:'20 each',rest:'30s',m:'Glutes',mod:'FULL PROGRAM',how:'4 sets of 20 each.',tip:''},
+              {n:'Reverse Lunges',s:'4',r:'15 each',rest:'45s',m:'Quads',mod:'FULL PROGRAM',how:'4 sets of 15 each.',tip:''},
+              {n:'Sumo Squats',s:'4',r:'25',rest:'45s',m:'Legs',mod:'FULL PROGRAM',how:'4 sets of 25.',tip:''},
+              {n:'Hip Hinge Good Morning',s:'4',r:'20',rest:'30s',m:'Hamstrings',mod:'FULL PROGRAM',how:'4 sets of 20.',tip:''},
+              {n:'Lateral Steps',s:'3',r:'20 each direction',rest:'30s',m:'Hips',mod:'FULL PROGRAM',how:'3 sets. Stay low.',tip:''},
+              {n:'Calf Raises',s:'4',r:'30',rest:'30s',m:'Calves',mod:'FULL PROGRAM',how:'4 sets of 30.',tip:''},
+            ],
+            finisher:'Full glute burnout: 50 bridges + 25 each single leg + 45s hold'},
+           evening:{title:'Evening — Sprints Week 4',dur:'35 min',exercises:[
+            {p:'Dynamic warm-up',t:'7 min',d:''},
+            {p:'Sprint intervals',t:'12 min',d:'30s sprint → 60s walk × 8 rounds. Real sprints now.'},
+            {p:'Agility ladder',t:'8 min',d:'Mark squares on floor. 2-feet-in x4. 1-foot hop x4. Lateral shuffle x4.'},
+            {p:'Stretch',t:'8 min',d:'Full hip and leg stretch'},
+           ]}},
+          {day:'FRI',label:'FULL BODY POWER',color:'#FF6B35',
+           morning:{title:'Morning — Full Body Week 4 (FULL PROGRAM)',dur:'60 min',
+            warmup:['30 jumping jacks','10 inchworms','Arm swings x20','Hip circles x20','10 explosive push-ups'],
+            exercises:[
+              {n:'Burpees',s:'5',r:'12',rest:'60s',m:'Full Body',mod:'FULL PROGRAM',how:'5 sets of 12. Jump at top. Step back still fine.',tip:''},
+              {n:'Push-Up to T-Rotation',s:'4',r:'10 each side',rest:'45s',m:'Chest + Core',mod:'FULL PROGRAM',how:'4 sets of 10 each side.',tip:''},
+              {n:'Clap Push-Ups',s:'4',r:'8',rest:'90s',m:'Speed',mod:'FULL PROGRAM',how:'Explosive push-ups with clap.',tip:'Work up to this if not ready yet.'},
+              {n:'Mountain Climbers',s:'4',r:'40s',rest:'30s',m:'Core',mod:'FULL PROGRAM',how:'Fast. Drive knees.',tip:''},
+              {n:'Bear Crawl',s:'4',r:'20 steps',rest:'45s',m:'Full Body',mod:'FULL PROGRAM',how:'4 sets. Low hips.',tip:''},
+              {n:'Inchworm Push-Up',s:'3',r:'10',rest:'45s',m:'Full Body',mod:'FULL PROGRAM',how:'3 sets of 10.',tip:''},
+            ],
+            finisher:'FIGHT ROUNDS: 3 × 3-minute rounds. Max push-ups + max mountain climbers + max burpees. 1 min rest. Track total reps.'},
+           evening:{title:'Evening — Longest Run',dur:'45 min',exercises:[
+            {p:'Long run',t:'30 min',d:'Longest run of the program so far. You should be able to run 30 minutes with minimal walking by end of week 4.'},
+            {p:'Full flexibility',t:'15 min',d:'Complete circuit. You earned it. Week 4 complete. Full program begins next week.'},
+           ]}},
+        ]
+      },
+    ]
+  },
+  {
+    name:'PHASE 2',label:'BUILD',weeks:'Weeks 5-10',color:'#4A9FE0',
+    desc:'Full program numbers throughout. Adding progressions. Getting stronger every week. Visible changes happening.',
+    weeks_data:[
+      {week:5,title:'FULL PROGRAM + PROGRESSIONS',color:'#4A9FE0',
+       focus:'Full program every day. Start adding exercise progressions listed in each exercise. Run distance increasing.',
+       days:[
+        {day:'MON',label:'CHEST & SHOULDERS',color:'#E8C84A',morning:{title:'Full Program + Elevate Feet on Decline',dur:'55 min',warmup:['Arm circles x20','Chest stretch 30s each','Shoulder rolls x20','10 push-ups','Wrist circles'],exercises:[{n:'Standard Push-Ups',s:'5',r:'20',rest:'45s',m:'Chest',mod:'',how:'Full program.',tip:''},{n:'Wide Push-Ups',s:'4',r:'15',rest:'45s',m:'Outer Chest',mod:'',how:'',tip:''},{n:'Decline Push-Ups',s:'4',r:'15',rest:'60s',m:'Upper Chest',mod:'PROGRESSION',how:'Raise feet higher this week.',tip:'Higher feet = harder upper chest.'},{n:'Pike Push-Ups',s:'5',r:'12',rest:'60s',m:'Shoulders',mod:'',how:'',tip:''},{n:'Explosive Push-Ups',s:'4',r:'8',rest:'90s',m:'Speed',mod:'',how:'',tip:''},{n:'Diamond Push-Ups',s:'4',r:'15',rest:'60s',m:'Triceps',mod:'PROGRESSION',how:'Add 3 reps.',tip:''},{n:'Tricep Dips Chair',s:'4',r:'20',rest:'45s',m:'Triceps',mod:'',how:'',tip:''},{n:'Pseudo Planche Lean',s:'3',r:'30s',rest:'60s',m:'Delts',mod:'',how:'',tip:''}],finisher:'Pyramid 10-1 push-ups'},evening:{title:'Evening — Sprint + Shoulders',dur:'35 min',exercises:[{p:'Sprint intervals',t:'20 min',d:'30s sprint / 75s walk × 10 rounds'},{p:'Shoulder circuit',t:'10 min',d:'3 rounds: 20 arm circles + 15 pike push-ups + 30s hold'},{p:'Stretch',t:'5 min',d:''}]}},
+        {day:'TUE',label:'BACK & BICEPS',color:'#4A9FE0',morning:{title:'Full Program + Elevated Feet Rows',dur:'55 min',warmup:['Dead hang 25s','Cat-cow x15','Superman x10'],exercises:[{n:'Doorframe Rows',s:'5',r:'15',rest:'45s',m:'Back',mod:'',how:'',tip:''},{n:'Superman Hold',s:'5',r:'15 x 2s',rest:'30s',m:'Lower Back',mod:'',how:'',tip:''},{n:'Reverse Snow Angels',s:'4',r:'15',rest:'30s',m:'Back',mod:'',how:'',tip:''},{n:'Table Inverted Rows',s:'5',r:'12',rest:'45s',m:'Back',mod:'PROGRESSION',how:'Elevate feet on chair.',tip:'More body weight = harder.'},{n:'Towel Bicep Curl 21s',s:'4',r:'21',rest:'60s',m:'Biceps',mod:'',how:'',tip:''},{n:'Towel Hammer Curl',s:'4',r:'15 each',rest:'30s',m:'Biceps',mod:'',how:'',tip:''},{n:'Floor Y-T-W Raises',s:'3',r:'12 each',rest:'30s',m:'Back',mod:'',how:'',tip:''}],finisher:'4 rounds rows + supermans + curls'},evening:{title:'HIIT + Flex',dur:'35 min',exercises:[{p:'HIIT circuit',t:'22 min',d:'Jacks / Burpees / High knees / Mountain climbers 40s/20s x4 each'},{p:'Flexibility',t:'13 min',d:'Full circuit'}]}},
+        {day:'WED',label:'ABS & CORE',color:'#E84545',morning:{title:'Full Program + Longer Holds',dur:'55 min',warmup:['Cat-cow','Dead bug slow','Hip flexors','Pelvic tilts'],exercises:[{n:'Hollow Body Hold',s:'5',r:'45s',rest:'20s',m:'Abs',mod:'PROGRESSION',how:'Add 5s.',tip:''},{n:'Plank Hold',s:'5',r:'60s',rest:'20s',m:'Core',mod:'',how:'',tip:''},{n:'V-Ups',s:'4',r:'20',rest:'30s',m:'Abs',mod:'',how:'',tip:''},{n:'Bicycle Crunches',s:'5',r:'25 each',rest:'20s',m:'Obliques',mod:'',how:'',tip:''},{n:'Leg Raises',s:'5',r:'15',rest:'30s',m:'Lower Abs',mod:'',how:'',tip:''},{n:'Russian Twists',s:'4',r:'30 each',rest:'20s',m:'Obliques',mod:'',how:'',tip:''},{n:'Dead Bug',s:'4',r:'15 each',rest:'20s',m:'Core',mod:'',how:'',tip:''},{n:'Side Plank Hip Dip',s:'3',r:'15 each',rest:'20s',m:'Obliques',mod:'',how:'',tip:''}],finisher:'Full 10 min gauntlet'},evening:{title:'Run 27 min + Flex',dur:'40 min',exercises:[{p:'Steady run',t:'27 min',d:'Building run distance every week'},{p:'Flexibility',t:'13 min',d:'Full circuit'}]}},
+        {day:'THU',label:'LEGS + SPEED',color:'#50C878',morning:{title:'Full Program + Explosive Bridges',dur:'55 min',warmup:['Hip circles','Glute bridges x20','Leg swings'],exercises:[{n:'Glute Bridges',s:'5',r:'30',rest:'30s',m:'Glutes',mod:'',how:'',tip:''},{n:'Single Leg Glute Bridge',s:'4',r:'20 each',rest:'30s',m:'Glutes',mod:'',how:'',tip:''},{n:'Reverse Lunges',s:'4',r:'15 each',rest:'45s',m:'Quads',mod:'',how:'',tip:''},{n:'Sumo Squats',s:'4',r:'25',rest:'45s',m:'Legs',mod:'',how:'',tip:''},{n:'Hip Hinge Good Morning',s:'4',r:'20',rest:'30s',m:'Hamstrings',mod:'',how:'',tip:''},{n:'Lateral Steps',s:'3',r:'20 each',rest:'30s',m:'Hips',mod:'',how:'',tip:''},{n:'Calf Raises',s:'4',r:'30',rest:'30s',m:'Calves',mod:'',how:'',tip:''}],finisher:'Glute burnout full'},evening:{title:'Sprint + Agility',dur:'35 min',exercises:[{p:'Sprint intervals',t:'15 min',d:'30s sprint / 60s walk × 10 rounds'},{p:'Agility',t:'12 min',d:'Ladder drills on floor marks'},{p:'Stretch',t:'8 min',d:''}]}},
+        {day:'FRI',label:'FULL BODY POWER',color:'#FF6B35',morning:{title:'Full Program — Fight Mode',dur:'60 min',warmup:['Jacks','Inchworms','Arm swings','Hip circles','Explosive push-ups'],exercises:[{n:'Burpees',s:'5',r:'12',rest:'60s',m:'Full Body',mod:'',how:'',tip:''},{n:'Push-Up to T-Rotation',s:'4',r:'10 each',rest:'45s',m:'',mod:'',how:'',tip:''},{n:'Clap Push-Ups',s:'4',r:'8',rest:'90s',m:'Speed',mod:'',how:'',tip:''},{n:'Mountain Climbers',s:'4',r:'40s',rest:'30s',m:'Core',mod:'',how:'',tip:''},{n:'Bear Crawl',s:'4',r:'20 steps',rest:'45s',m:'Full Body',mod:'',how:'',tip:''},{n:'Inchworm Push-Up',s:'3',r:'10',rest:'45s',m:'Full Body',mod:'',how:'',tip:''}],finisher:'3 × 3-min fight rounds. Track reps.'},evening:{title:'Long Run 32 min',dur:'45 min',exercises:[{p:'Long run',t:'32 min',d:'Adding 2 min each week'},{p:'Full flex',t:'13 min',d:'Complete circuit'}]}},
+       ]},
+    ]
+  },
+  ,
+  {
+    name:'PHASE 3',label:'PUSH',weeks:'Weeks 11-18',color:'#50C878',
+    desc:'Upper abs visible. Chest and shoulders fully developed. Advanced progressions. Real athlete physique emerging.',
+    weeks_data:[
+      {week:11,title:'ABS EMERGING',color:'#50C878',
+       focus:'Upper abs visible when you flex. Add reps to everything. Run 35+ min continuously.',
+       days:[
+        {day:'MON',label:'CHEST & SHOULDERS',color:'#E8C84A',morning:{title:'Advanced Push',dur:'60 min',warmup:['Arm circles x25','Chest stretch 35s each','15 activation push-ups','Wrist circles x20'],exercises:[{n:'Standard Push-Ups',s:'5',r:'25',rest:'45s',m:'Chest',mod:'PROGRESSION',how:'Add 5 reps from phase 2.',tip:'If 25 feels easy go to 30.'},{n:'Wide Push-Ups',s:'4',r:'20',rest:'45s',m:'Outer Chest',mod:'',how:'',tip:''},{n:'Decline Push-Ups',s:'5',r:'15',rest:'45s',m:'Upper Chest',mod:'PROGRESSION',how:'Feet as high as possible. 5 sets.',tip:'Higher feet means more upper chest.'},{n:'Pike Push-Ups',s:'5',r:'15',rest:'45s',m:'Shoulders',mod:'PROGRESSION',how:'Elevate hands on books this phase.',tip:'Bigger range of motion.'},{n:'Explosive Push-Ups',s:'4',r:'10',rest:'75s',m:'Speed',mod:'',how:'',tip:''},{n:'Diamond Push-Ups',s:'4',r:'15',rest:'60s',m:'Triceps',mod:'',how:'',tip:''},{n:'Tricep Dips Chair',s:'5',r:'20',rest:'45s',m:'Triceps',mod:'PROGRESSION',how:'Feet elevated on second chair now.',tip:'Much harder than feet on floor.'},{n:'Pseudo Planche Lean',s:'4',r:'35s hold',rest:'60s',m:'Delts',mod:'',how:'',tip:''}],finisher:'MAX push-ups in 5 minutes. Write the number down.'},evening:{title:'Speed + Shoulder Power',dur:'38 min',exercises:[{p:'Sprint intervals',t:'20 min',d:'30s sprint / 60s walk × 12 rounds.'},{p:'Shoulder circuit',t:'12 min',d:'4 rounds: 20 arm circles + 20 pike push-ups + 30s planche lean'},{p:'Stretch',t:'6 min',d:'Full chest and shoulder stretch'}]}},
+        {day:'TUE',label:'BACK & BICEPS',color:'#4A9FE0',morning:{title:'Advanced Pull',dur:'60 min',warmup:['Dead hang 30s','Cat-cow x15','Superman x12'],exercises:[{n:'Doorframe Rows',s:'5',r:'20',rest:'45s',m:'Back',mod:'PROGRESSION',how:'Add 5 reps. Maximum lean angle.',tip:'Body almost horizontal at hardest angle.'},{n:'Superman Hold',s:'5',r:'20 x 3s hold',rest:'30s',m:'Lower Back',mod:'PROGRESSION',how:'Hold 3 seconds now.',tip:''},{n:'Reverse Snow Angels',s:'4',r:'20',rest:'30s',m:'Back',mod:'',how:'',tip:''},{n:'Table Inverted Rows',s:'5',r:'15',rest:'45s',m:'Back',mod:'PROGRESSION',how:'Feet elevated. Add 3 reps.',tip:''},{n:'Towel Bicep Curl 21s',s:'5',r:'21',rest:'60s',m:'Biceps',mod:'PROGRESSION',how:'Add 1 set. Maximum tension.',tip:''},{n:'Towel Hammer Curl',s:'4',r:'20 each',rest:'30s',m:'Biceps',mod:'',how:'',tip:''},{n:'Floor Y-T-W Raises',s:'4',r:'15 each',rest:'30s',m:'Rear Delts',mod:'',how:'',tip:''}],finisher:'5 rounds: 20 rows + 20 supermans + 15 curls each. 30s rest.'},evening:{title:'HIIT Advanced',dur:'35 min',exercises:[{p:'Jumping jacks',t:'45s / 15s rest x4',d:''},{p:'Burpees with jump',t:'35s / 25s rest x4',d:'Full jump at top every rep.'},{p:'High knees',t:'45s / 15s rest x4',d:''},{p:'Mountain climbers fast',t:'45s / 15s rest x4',d:'As fast as possible.'},{p:'Flexibility',t:'10 min',d:'Full circuit'}]}},
+        {day:'WED',label:'ABS & CORE',color:'#E84545',morning:{title:'Advanced Core',dur:'60 min',warmup:['Cat-cow x15','Dead bug x10 each','Hip flexors 45s each'],exercises:[{n:'Hollow Body Hold',s:'5',r:'50s',rest:'20s',m:'Abs',mod:'PROGRESSION',how:'Add 10 seconds.',tip:'50 seconds is serious.'},{n:'Plank Hold',s:'5',r:'75s',rest:'20s',m:'Core',mod:'',how:'',tip:''},{n:'V-Ups',s:'5',r:'20',rest:'30s',m:'Abs',mod:'',how:'',tip:''},{n:'Bicycle Crunches',s:'5',r:'30 each',rest:'20s',m:'Obliques',mod:'',how:'',tip:''},{n:'Leg Raises',s:'5',r:'18',rest:'25s',m:'Lower Abs',mod:'',how:'',tip:''},{n:'Russian Twists',s:'5',r:'35 each',rest:'20s',m:'Obliques',mod:'',how:'',tip:''},{n:'Dead Bug',s:'4',r:'20 each',rest:'20s',m:'Core',mod:'',how:'',tip:''},{n:'Side Plank Hip Dip',s:'4',r:'20 each',rest:'20s',m:'Obliques',mod:'',how:'',tip:''}],finisher:'12 min gauntlet. 1.5 min each station. Hollow body / bicycle / leg raises / twists / plank. Rest 30s. Repeat.'},evening:{title:'Run 35 min + Flex',dur:'45 min',exercises:[{p:'Continuous run',t:'35 min',d:'No walking allowed now.'},{p:'Flexibility',t:'10 min',d:'Full circuit'}]}},
+        {day:'THU',label:'LEGS + SPEED',color:'#50C878',morning:{title:'Advanced Legs',dur:'60 min',warmup:['Hip circles x20','Glute bridges x20','Leg swings x15 each'],exercises:[{n:'Glute Bridges',s:'5',r:'35',rest:'30s',m:'Glutes',mod:'',how:'',tip:''},{n:'Single Leg Glute Bridge',s:'5',r:'25 each',rest:'30s',m:'Glutes',mod:'',how:'',tip:''},{n:'Reverse Lunges',s:'5',r:'15 each',rest:'45s',m:'Quads',mod:'',how:'',tip:''},{n:'Sumo Squats',s:'5',r:'25',rest:'45s',m:'Legs',mod:'PROGRESSION',how:'Pause 2 seconds at bottom.',tip:'Pause makes it much harder.'},{n:'Hip Hinge Good Morning',s:'4',r:'25',rest:'30s',m:'Hamstrings',mod:'',how:'',tip:''},{n:'Lateral Steps',s:'4',r:'25 each',rest:'30s',m:'Hips',mod:'',how:'',tip:''},{n:'Calf Raises',s:'5',r:'35',rest:'30s',m:'Calves',mod:'',how:'',tip:''}],finisher:'Glute burnout: 60 bridges + 30 each single leg + 60s hold'},evening:{title:'Sprint + Agility',dur:'38 min',exercises:[{p:'Acceleration sprints',t:'15 min',d:'20m sprints × 10.'},{p:'Agility ladder',t:'12 min',d:'All patterns both directions.'},{p:'Stretch',t:'11 min',d:'Full hip and hamstring stretch'}]}},
+        {day:'FRI',label:'FULL BODY POWER',color:'#FF6B35',morning:{title:'Elite Full Body',dur:'60 min',warmup:['30 jacks','10 inchworms','Arm swings x20','Hip circles','10 explosive push-ups'],exercises:[{n:'Burpees',s:'5',r:'15',rest:'60s',m:'Full Body',mod:'PROGRESSION',how:'15 reps per set now.',tip:''},{n:'Push-Up to T-Rotation',s:'4',r:'12 each',rest:'45s',m:'Chest + Core',mod:'',how:'',tip:''},{n:'Clap Push-Ups',s:'4',r:'10',rest:'75s',m:'Speed',mod:'',how:'',tip:''},{n:'Mountain Climbers',s:'4',r:'50s',rest:'25s',m:'Core',mod:'PROGRESSION',how:'Add 10 seconds.',tip:''},{n:'Bear Crawl',s:'4',r:'25 steps',rest:'45s',m:'Full Body',mod:'',how:'',tip:''},{n:'Explosive Push-Ups',s:'3',r:'10',rest:'60s',m:'Speed',mod:'',how:'',tip:''},{n:'Inchworm Push-Up',s:'3',r:'12',rest:'45s',m:'Full Body',mod:'',how:'',tip:''}],finisher:'FIGHT ROUNDS: 3 × 4-min rounds. Max everything. 1 min rest. Beat last week total.'},evening:{title:'Long Run 38 min',dur:'48 min',exercises:[{p:'38 min continuous run',t:'38 min',d:'Strong steady pace. No walking.'},{p:'Full flexibility',t:'10 min',d:'Complete circuit'}]}},
+       ]},
+      {week:14,title:'FULL REVEAL',color:'#50C878',
+       focus:'Full six pack visible. V-taper dramatic. 165-170 lbs range. Every exercise at advanced level.',
+       days:[
+        {day:'MON',label:'CHEST & SHOULDERS',color:'#E8C84A',morning:{title:'Peak Push',dur:'60 min',warmup:['Full shoulder warm-up 7 min'],exercises:[{n:'Standard Push-Ups',s:'5',r:'30',rest:'45s',m:'Chest',mod:'PEAK',how:'30 reps per set. You built to this.',tip:'Week 1 you did 8. Now 30. That is the work.'},{n:'Wide Push-Ups',s:'5',r:'20',rest:'45s',m:'Outer Chest',mod:'PEAK',how:'',tip:''},{n:'Decline Push-Ups',s:'5',r:'20',rest:'45s',m:'Upper Chest',mod:'PEAK',how:'Feet maximum height.',tip:''},{n:'Pike Push-Ups',s:'5',r:'20',rest:'45s',m:'Shoulders',mod:'PEAK',how:'Hands elevated. Full range.',tip:''},{n:'Explosive Push-Ups',s:'5',r:'12',rest:'75s',m:'Speed',mod:'PEAK',how:'',tip:''},{n:'Diamond Push-Ups',s:'5',r:'20',rest:'60s',m:'Triceps',mod:'PEAK',how:'',tip:''},{n:'Tricep Dips Chair',s:'5',r:'25',rest:'45s',m:'Triceps',mod:'PEAK',how:'Both feet elevated.',tip:''},{n:'Pseudo Planche Lean',s:'4',r:'45s hold',rest:'60s',m:'Delts',mod:'PEAK',how:'',tip:''}],finisher:'Pyramid 15-14-13-12...down to 1. Total 120 reps.'},evening:{title:'Max Sprint',dur:'40 min',exercises:[{p:'Max effort sprints',t:'20 min',d:'30s all-out / 45s walk × 14 rounds.'},{p:'Shoulder finisher',t:'12 min',d:'4 rounds max pike push-ups + 30s planche lean'},{p:'Stretch',t:'8 min',d:''}]}},
+        {day:'TUE',label:'BACK & BICEPS',color:'#4A9FE0',morning:{title:'Peak Pull',dur:'60 min',warmup:['Dead hang 35s','Cat-cow x15','Superman x12'],exercises:[{n:'Doorframe Rows',s:'5',r:'20',rest:'45s',m:'Back',mod:'PEAK',how:'Maximum lean. Chest to door every rep.',tip:''},{n:'Superman Hold',s:'5',r:'20 x 3s',rest:'30s',m:'Lower Back',mod:'PEAK',how:'',tip:''},{n:'Reverse Snow Angels',s:'5',r:'20',rest:'30s',m:'Back',mod:'PEAK',how:'',tip:''},{n:'Table Inverted Rows',s:'5',r:'20',rest:'45s',m:'Back',mod:'PEAK',how:'Feet elevated. 20 reps.',tip:''},{n:'Towel Bicep Curl 21s',s:'5',r:'21',rest:'60s',m:'Biceps',mod:'PEAK',how:'Maximum tension.',tip:''},{n:'Towel Hammer Curl',s:'5',r:'20 each',rest:'30s',m:'Biceps',mod:'PEAK',how:'',tip:''},{n:'Floor Y-T-W Raises',s:'4',r:'15 each',rest:'30s',m:'Back',mod:'PEAK',how:'',tip:''}],finisher:'5 rounds: 20 rows + 20 supermans + 20 curls each. 20s rest only.'},evening:{title:'Max HIIT',dur:'35 min',exercises:[{p:'Full HIIT circuit',t:'25 min',d:'All exercises 45s on / 15s off × 4 rounds'},{p:'Flexibility',t:'10 min',d:'Full circuit'}]}},
+        {day:'WED',label:'ABS & CORE',color:'#E84545',morning:{title:'Peak Core',dur:'60 min',warmup:['Core activation 6 min'],exercises:[{n:'Hollow Body Hold',s:'5',r:'60s',rest:'20s',m:'Abs',mod:'PEAK',how:'Full 60 seconds.',tip:'60 second hollow body is elite.'},{n:'Plank Hold',s:'5',r:'90s',rest:'20s',m:'Core',mod:'PEAK',how:'90 seconds.',tip:''},{n:'V-Ups',s:'5',r:'25',rest:'25s',m:'Abs',mod:'PEAK',how:'',tip:''},{n:'Bicycle Crunches',s:'5',r:'35 each',rest:'20s',m:'Obliques',mod:'PEAK',how:'',tip:''},{n:'Leg Raises',s:'5',r:'20',rest:'25s',m:'Lower Abs',mod:'PEAK',how:'',tip:''},{n:'Russian Twists',s:'5',r:'40 each',rest:'20s',m:'Obliques',mod:'PEAK',how:'',tip:''},{n:'Dead Bug',s:'5',r:'20 each',rest:'20s',m:'Core',mod:'PEAK',how:'',tip:''},{n:'Side Plank Hip Dip',s:'4',r:'25 each',rest:'20s',m:'Obliques',mod:'PEAK',how:'',tip:''}],finisher:'15 min gauntlet. 2 min each. No rest between stations.'},evening:{title:'Run 40 min',dur:'50 min',exercises:[{p:'40 min continuous',t:'40 min',d:'40 minutes straight. This is your base now.'},{p:'Flexibility',t:'10 min',d:'Full circuit'}]}},
+        {day:'THU',label:'LEGS + SPEED',color:'#50C878',morning:{title:'Peak Legs',dur:'60 min',warmup:['Full leg warm-up 7 min'],exercises:[{n:'Glute Bridges',s:'5',r:'40',rest:'30s',m:'Glutes',mod:'PEAK',how:'',tip:''},{n:'Single Leg Glute Bridge',s:'5',r:'30 each',rest:'30s',m:'Glutes',mod:'PEAK',how:'',tip:''},{n:'Reverse Lunges',s:'5',r:'20 each',rest:'45s',m:'Quads',mod:'PEAK',how:'',tip:''},{n:'Sumo Squats',s:'5',r:'30',rest:'45s',m:'Legs',mod:'PEAK',how:'',tip:''},{n:'Hip Hinge Good Morning',s:'5',r:'25',rest:'30s',m:'Hamstrings',mod:'PEAK',how:'',tip:''},{n:'Lateral Steps',s:'4',r:'30 each',rest:'30s',m:'Hips',mod:'PEAK',how:'',tip:''},{n:'Calf Raises',s:'5',r:'40',rest:'30s',m:'Calves',mod:'PEAK',how:'',tip:''}],finisher:'Glute max: 80 bridges + 40 each single leg + 90s hold'},evening:{title:'Elite Sprints',dur:'40 min',exercises:[{p:'Elite sprints',t:'20 min',d:'30s max / 45s walk × 15 rounds'},{p:'Agility complex',t:'12 min',d:'Full routine both directions at max speed'},{p:'Stretch',t:'8 min',d:''}]}},
+        {day:'FRI',label:'FULL BODY POWER',color:'#FF6B35',morning:{title:'Peak Power',dur:'65 min',warmup:['Full dynamic warm-up 8 min'],exercises:[{n:'Burpees',s:'5',r:'20',rest:'60s',m:'Full Body',mod:'PEAK',how:'20 burpees per set. You built to this.',tip:'Week 1 was 5 reps. Now 20. That is the journey.'},{n:'Push-Up to T-Rotation',s:'5',r:'15 each',rest:'45s',m:'Chest + Core',mod:'PEAK',how:'',tip:''},{n:'Clap Push-Ups',s:'5',r:'12',rest:'75s',m:'Speed',mod:'PEAK',how:'',tip:''},{n:'Mountain Climbers',s:'5',r:'60s',rest:'20s',m:'Core',mod:'PEAK',how:'1 minute straight.',tip:''},{n:'Bear Crawl',s:'5',r:'30 steps',rest:'45s',m:'Full Body',mod:'PEAK',how:'',tip:''},{n:'Explosive Push-Ups',s:'4',r:'12',rest:'60s',m:'Speed',mod:'PEAK',how:'',tip:''},{n:'Inchworm Push-Up',s:'4',r:'15',rest:'45s',m:'Full Body',mod:'PEAK',how:'',tip:''}],finisher:'ELITE FIGHT ROUNDS: 4 × 4-min rounds. Max everything. 60s rest. This is the Creed workout.'},evening:{title:'Long Run 42 min',dur:'52 min',exercises:[{p:'42 min run',t:'42 min',d:'Longest run of the program.'},{p:'Full flexibility',t:'10 min',d:'Complete circuit'}]}},
+       ]},
+    ]
+  },
+  {
+    name:'PHASE 4',label:'ELITE',weeks:'Weeks 19-26+',color:'#FF6B35',
+    desc:'Target physique achieved. 165-175 lbs at 12-15% body fat. Maintain and keep pushing. This is the lifestyle now.',
+    weeks_data:[
+      {week:19,title:'TARGET PHYSIQUE',color:'#FF6B35',
+       focus:'You are here. Maintain the target physique. Push all numbers higher every week. This is who you are now.',
+       days:[
+        {day:'MON',label:'CHEST & SHOULDERS',color:'#E8C84A',morning:{title:'Elite Push Maintenance',dur:'60 min',warmup:['Full 8 min shoulder warm-up'],exercises:[{n:'Standard Push-Ups',s:'5',r:'30',rest:'40s',m:'Chest',mod:'ELITE',how:'30 reps with shorter rest.',tip:'Same reps but less rest makes it harder.'},{n:'Wide Push-Ups',s:'5',r:'25',rest:'40s',m:'Outer Chest',mod:'ELITE',how:'',tip:''},{n:'Decline Push-Ups',s:'5',r:'20',rest:'40s',m:'Upper Chest',mod:'ELITE',how:'Maximum elevation.',tip:''},{n:'Pike Push-Ups',s:'5',r:'20',rest:'40s',m:'Shoulders',mod:'ELITE',how:'Hands elevated. Max depth.',tip:''},{n:'Explosive Push-Ups',s:'5',r:'12',rest:'60s',m:'Speed',mod:'ELITE',how:'',tip:''},{n:'Diamond Push-Ups',s:'5',r:'20',rest:'40s',m:'Triceps',mod:'ELITE',how:'',tip:''},{n:'Tricep Dips Chair',s:'5',r:'25',rest:'40s',m:'Triceps',mod:'ELITE',how:'Both feet elevated.',tip:''},{n:'Pseudo Planche Lean',s:'5',r:'45s hold',rest:'45s',m:'Delts',mod:'ELITE',how:'5 sets now.',tip:''}],finisher:'150 push-ups total any variation. Track time and beat it every week.'},evening:{title:'Elite Speed',dur:'42 min',exercises:[{p:'Elite sprints',t:'22 min',d:'30s max / 40s walk × 15 rounds. Fastest you have run.'},{p:'Shoulder complex',t:'12 min',d:'4 rounds max pike push-ups + 45s planche lean + 20 arm circles each'},{p:'Stretch',t:'8 min',d:''}]}},
+        {day:'TUE',label:'BACK & BICEPS',color:'#4A9FE0',morning:{title:'Elite Pull',dur:'60 min',warmup:['Dead hang 40s','Cat-cow x15','Superman x12'],exercises:[{n:'Doorframe Rows',s:'5',r:'25',rest:'40s',m:'Back',mod:'ELITE',how:'25 reps. Near horizontal body angle.',tip:'This is serious back development.'},{n:'Superman Hold',s:'5',r:'20 x 3s',rest:'25s',m:'Lower Back',mod:'ELITE',how:'Shorter rest.',tip:''},{n:'Reverse Snow Angels',s:'5',r:'20',rest:'25s',m:'Back',mod:'ELITE',how:'5 sets.',tip:''},{n:'Table Inverted Rows',s:'5',r:'20',rest:'40s',m:'Back',mod:'ELITE',how:'Feet elevated. 20 reps.',tip:''},{n:'Towel Bicep Curl 21s',s:'5',r:'21',rest:'45s',m:'Biceps',mod:'ELITE',how:'Max tension.',tip:''},{n:'Towel Hammer Curl',s:'5',r:'20 each',rest:'25s',m:'Biceps',mod:'ELITE',how:'5 sets.',tip:''},{n:'Floor Y-T-W Raises',s:'5',r:'15 each',rest:'25s',m:'Back',mod:'ELITE',how:'5 sets.',tip:''}],finisher:'6 rounds: 25 rows + 20 supermans + 20 curls each. 20s rest only.'},evening:{title:'Elite HIIT',dur:'38 min',exercises:[{p:'Max HIIT circuit',t:'28 min',d:'All exercises 50s on / 10s off × 4 complete rounds'},{p:'Flexibility',t:'10 min',d:'Full circuit'}]}},
+        {day:'WED',label:'ABS & CORE',color:'#E84545',morning:{title:'Elite Core',dur:'60 min',warmup:['Core activation 6 min'],exercises:[{n:'Hollow Body Hold',s:'5',r:'60s',rest:'15s',m:'Abs',mod:'ELITE',how:'60s with shorter rest.',tip:''},{n:'Plank Hold',s:'5',r:'90s',rest:'15s',m:'Core',mod:'ELITE',how:'Shorter rest.',tip:''},{n:'V-Ups',s:'5',r:'30',rest:'20s',m:'Abs',mod:'ELITE',how:'30 reps.',tip:''},{n:'Bicycle Crunches',s:'5',r:'40 each',rest:'15s',m:'Obliques',mod:'ELITE',how:'',tip:''},{n:'Leg Raises',s:'5',r:'25',rest:'20s',m:'Lower Abs',mod:'ELITE',how:'',tip:''},{n:'Russian Twists',s:'5',r:'45 each',rest:'15s',m:'Obliques',mod:'ELITE',how:'',tip:''},{n:'Dead Bug',s:'5',r:'20 each',rest:'15s',m:'Core',mod:'ELITE',how:'',tip:''},{n:'Side Plank Hip Dip',s:'5',r:'25 each',rest:'15s',m:'Obliques',mod:'ELITE',how:'',tip:''}],finisher:'20 min non-stop abs circuit. 2 min each. No rest between. Elite core training.'},evening:{title:'Run 45 min',dur:'55 min',exercises:[{p:'45 min run',t:'45 min',d:'This is your standard run now.'},{p:'Flexibility',t:'10 min',d:'Full circuit'}]}},
+        {day:'THU',label:'LEGS + SPEED',color:'#50C878',morning:{title:'Elite Legs',dur:'60 min',warmup:['Full leg warm-up 7 min'],exercises:[{n:'Glute Bridges',s:'5',r:'40',rest:'25s',m:'Glutes',mod:'ELITE',how:'Shorter rest.',tip:''},{n:'Single Leg Glute Bridge',s:'5',r:'30 each',rest:'25s',m:'Glutes',mod:'ELITE',how:'',tip:''},{n:'Reverse Lunges',s:'5',r:'20 each',rest:'40s',m:'Quads',mod:'ELITE',how:'',tip:''},{n:'Sumo Squats',s:'5',r:'35',rest:'40s',m:'Legs',mod:'ELITE',how:'',tip:''},{n:'Hip Hinge Good Morning',s:'5',r:'30',rest:'25s',m:'Hamstrings',mod:'ELITE',how:'',tip:''},{n:'Lateral Steps',s:'5',r:'30 each',rest:'25s',m:'Hips',mod:'ELITE',how:'5 sets.',tip:''},{n:'Calf Raises',s:'5',r:'40',rest:'25s',m:'Calves',mod:'ELITE',how:'Shorter rest.',tip:''}],finisher:'Elite glute: 100 bridges + 50 each single leg + 2 min hold'},evening:{title:'Elite Sprints',dur:'42 min',exercises:[{p:'Max sprints',t:'22 min',d:'30s all-out / 40s walk × 18 rounds'},{p:'Elite agility',t:'12 min',d:'Full complex. Both directions. Max speed.'},{p:'Stretch',t:'8 min',d:''}]}},
+        {day:'FRI',label:'FULL BODY POWER',color:'#FF6B35',morning:{title:'CREED MODE',dur:'65 min',warmup:['Full 8 min dynamic warm-up'],exercises:[{n:'Burpees',s:'5',r:'20',rest:'50s',m:'Full Body',mod:'ELITE',how:'20 burpees. Shorter rest. This is it.',tip:'This is the Creed workout. This is what you built toward.'},{n:'Push-Up to T-Rotation',s:'5',r:'15 each',rest:'40s',m:'Chest + Core',mod:'ELITE',how:'',tip:''},{n:'Clap Push-Ups',s:'5',r:'15',rest:'60s',m:'Speed',mod:'ELITE',how:'',tip:''},{n:'Mountain Climbers',s:'5',r:'60s',rest:'15s',m:'Core',mod:'ELITE',how:'1 minute straight.',tip:''},{n:'Bear Crawl',s:'5',r:'30 steps',rest:'35s',m:'Full Body',mod:'ELITE',how:'',tip:''},{n:'Explosive Push-Ups',s:'5',r:'15',rest:'60s',m:'Speed',mod:'ELITE',how:'',tip:''},{n:'Inchworm Push-Up',s:'4',r:'15',rest:'40s',m:'Full Body',mod:'ELITE',how:'',tip:''}],finisher:'THE CREED FINISHER: 5 × 5-min rounds. Max burpees + push-ups + mountain climbers. 60s rest. Top of the mountain.'},evening:{title:'Run 45 min',dur:'55 min',exercises:[{p:'Elite long run',t:'45 min',d:'You went from barely jogging 5 min to 45 min straight. Never forget where you started.'},{p:'Full flexibility',t:'10 min',d:'Take your time. Target physique achieved.'}]}},
+       ]},
+    ]
+  }
+];
+
+
+// TIMELINE DATA
+const TIMELINE = [
+  {week:'Week 1',title:'JUST SHOW UP',color:'#E8C84A',
+   body:'The workout will be hard. The warm-up might wipe you out. That is normal and expected. Your only job is to finish every session even if you cut every set and rep in half. Showing up is 90% of week 1.',
+   milestones:['Complete all 5 sessions','Feel the soreness — it means it is working','Establish the morning and evening routine','Do not quit when it gets hard']},
+  {week:'Week 2',title:'SORENESS REDUCES',color:'#E8C84A',
+   body:'Your body starts adapting fast. The soreness from week 1 is still there but less severe. You will notice you can do more reps on exercises that destroyed you in week 1. Energy starts improving.',
+   milestones:['Add 2-3 reps to every exercise','Move to floor push-ups if ready','Sleep quality improves','First signs of better endurance on cardio']},
+  {week:'Week 3',title:'FEEL THE SHIFT',color:'#E8C84A',
+   body:'This is the week people notice something has changed. Workouts that felt impossible now feel challenging but doable. Your cardiovascular fitness is noticeably better. Face might look slightly slimmer.',
+   milestones:['4 sets on main exercises','Running more than walking','Friends might notice something different','Energy levels clearly higher throughout day']},
+  {week:'Week 4',title:'FULL PROGRAM READY',color:'#E8C84A',
+   body:'You have built to the full program numbers over 3 weeks the right way. Week 4 you hit the full program as written. This is where most people would have started and quit. You are ready.',
+   milestones:['5 sets on all major exercises','30 min continuous run possible','Full program numbers hit','Strong foundation built properly']},
+  {week:'Weeks 5-6',title:'VISIBLE CHANGES BEGIN',color:'#4A9FE0',
+   body:'The combination of training and nutrition starts showing. Face and neck noticeably slimmer. Shirts fitting differently in the shoulders. People around you start noticing something is different.',
+   milestones:['Face and neck visibly slimmer','Shoulders starting to look athletic','1-2 clothing sizes smaller already','Running 30+ min continuously']},
+  {week:'Weeks 7-8',title:'STRENGTH SURGE',color:'#4A9FE0',
+   body:'Your push-ups, rows, and core work are getting significantly stronger. What was hard is now your warm-up. Adding progressions to exercises. Muscles starting to show through.',
+   milestones:['Push-up numbers doubled from week 1','Decline push-ups with high feet','Abs visible when flexed','Sprints getting noticeably faster']},
+  {week:'Weeks 9-10',title:'ATHLETE BODY EMERGING',color:'#4A9FE0',
+   body:'The V-taper is starting to show. Waist is clearly smaller. Upper body looks athletic in clothes. People are asking what you are doing. This is where the transformation becomes undeniable.',
+   milestones:['V-taper clearly visible','Waist 2-3 inches smaller','Upper abs visible in good lighting','Running 35+ min continuously','Strength doubled from start']},
+  {week:'Weeks 11-14',title:'SIX PACK EMERGING',color:'#50C878',
+   body:'Upper abs become visible at rest. Chest looks full and developed. Arms thick and defined. The Creed physique is coming into focus. Advanced exercise progressions being used now.',
+   milestones:['Upper abs clearly visible','Chest and shoulders fully developed','Arms look thick from all angles','30+ min runs feeling comfortable','Advanced push-up variations mastered']},
+  {week:'Weeks 15-18',title:'APPROACHING TARGET',color:'#50C878',
+   body:'You are close to the target photo physique. Full six pack visible. V-taper dramatic. Athletic silhouette in every outfit. Strength, speed, flexibility, and stamina all dramatically improved.',
+   milestones:['Full 6-pack visible','Target photo physique approaching','165-170 lbs range','All exercise progressions at advanced level','40+ min runs easy']},
+  {week:'Weeks 19-26+',title:'TARGET PHYSIQUE',color:'#FF6B35',
+   body:'This is the Creed physique. 165-175 lbs at 12-15% body fat. Everything you set out to build. The work does not stop here — this is the lifestyle now. Maintain and keep pushing.',
+   milestones:['Target photo physique achieved','165-175 lbs locked in','12-15% body fat','Full athletic performance','Unrecognizable from Day 1']},
+];
+
+// TRACKING TIPS
+const TRACKING = [
+  {label:'WEIGHT',tip:'Every morning before eating. Take weekly average not daily number.',color:'#E8C84A'},
+  {label:'WAIST',tip:'Measure at belly button every Monday. Most important measurement.',color:'#FF6B35'},
+  {label:'PUSH-UPS',tip:'Max push-ups in 3 minutes every Friday. Track this number weekly.',color:'#4A9FE0'},
+  {label:'RUN TIME',tip:'How long you can run without stopping. Should increase every week.',color:'#50C878'},
+  {label:'PHOTOS',tip:'Same pose, same lighting, same day of month. Photos do not lie.',color:'#A855F7'},
+  {label:'ENERGY',tip:'Rate 1-10 daily. Should trend upward as weeks pass.',color:'#E84545'},
+];
+
+const WEEKLY_CHECK = [
+  'Hit 2,050 calories every day','Hit 155g+ protein every day','Complete all 5 morning sessions',
+  'Complete all 5 evening sessions','Sleep 7-9 hours every night','Drink 3.5-4 liters water daily',
+  'Take morning weight every day','Take weekly waist measurement','Log all food in MyFitnessPal',
+  'Take creatine 5g daily','Take vitamin D and magnesium','Do full flexibility circuit every evening',
+];
+
+// ─── BUILD UI ────────────────────────────────────────────────────────────────
+
+// Build phases
+const phaseSel = document.getElementById('phase-sel');
+const phasePanes = document.getElementById('phase-panes');
+
+PHASES.forEach((phase, pi) => {
+  // Phase button
+  const pb = document.createElement('div');
+  pb.className = 'ph-btn' + (pi === 0 ? ' active' : '');
+  pb.id = 'phbtn-' + pi;
+  pb.style.borderColor = pi === 0 ? phase.color : '#1e1e1e';
+  if (pi === 0) { pb.style.background = phase.color; pb.style.color = '#000'; }
+  pb.innerHTML = `<div class="ph-btn-label">${phase.name}</div><div class="ph-btn-weeks">${phase.weeks}</div>`;
+  pb.onclick = () => switchPhase(pi);
+  phaseSel.appendChild(pb);
+
+  // Phase pane
+  const pp = document.createElement('div');
+  pp.className = 'phase-pane' + (pi === 0 ? ' active' : '');
+  pp.id = 'phase-' + pi;
+
+  // Phase header
+  pp.innerHTML = `
+    <div style="background:linear-gradient(135deg,${phase.color}15,transparent);border:1px solid ${phase.color}30;border-left:4px solid ${phase.color};border-radius:0 2px 2px 0;padding:12px 14px;margin-bottom:12px">
+      <div style="font-size:22px;font-weight:700;letter-spacing:2px;color:${phase.color}">${phase.name} — ${phase.label}</div>
+      <div style="font-family:'DM Sans';font-size:11px;color:#666;margin-top:4px">${phase.weeks}</div>
+      <div style="font-family:'DM Sans';font-size:12px;color:#888;margin-top:6px;line-height:1.5;border-top:1px solid #1e1e1e;padding-top:8px">${phase.desc}</div>
+    </div>
+  `;
+
+  // Week selector
+  const wkSel = document.createElement('div');
+  wkSel.className = 'week-sel';
+  wkSel.id = 'wksel-' + pi;
+
+  const wkPanesDiv = document.createElement('div');
+  wkPanesDiv.id = 'wkpanes-' + pi;
+
+  phase.weeks_data.forEach((wk, wi) => {
+    // Week button
+    const wb = document.createElement('button');
+    wb.className = 'wk-btn' + (wi === 0 ? ' active' : '');
+    wb.id = `wkbtn-${pi}-${wi}`;
+    if (wi === 0) { wb.style.background = phase.color; wb.style.color = '#000'; wb.style.borderColor = phase.color; }
+    wb.textContent = `WK ${wk.week}`;
+    wb.onclick = () => switchWeek(pi, wi);
+    wkSel.appendChild(wb);
+
+    // Week pane
+    const wp = document.createElement('div');
+    wp.className = 'phase-pane' + (wi === 0 ? ' active' : '');
+    wp.id = `wkpane-${pi}-${wi}`;
+
+    // Week header
+    wp.innerHTML = `
+      <div style="background:linear-gradient(135deg,${wk.color}15,transparent);border:1px solid ${wk.color}30;border-left:4px solid ${wk.color};border-radius:0 2px 2px 0;padding:12px 14px;margin-bottom:12px">
+        <div style="font-family:'DM Sans';font-size:9px;color:${wk.color};letter-spacing:3px;margin-bottom:3px">WEEK ${wk.week}</div>
+        <div style="font-size:clamp(18px,5vw,26px);font-weight:700;letter-spacing:2px">${wk.title}</div>
+        <div style="font-family:'DM Sans';font-size:11px;color:#666;margin-top:6px;line-height:1.5;padding-top:6px;border-top:1px solid #1e1e1e">${wk.focus}</div>
+      </div>
+    `;
+
+    // Day tabs
+    const dayTabsDiv = document.createElement('div');
+    dayTabsDiv.className = 'day-tabs';
+
+    const dayPanesDiv = document.createElement('div');
+
+    wk.days.forEach((day, di) => {
+      const dtb = document.createElement('button');
+      dtb.className = 'day-tab-btn' + (di === 0 ? ' active' : '');
+      dtb.id = `dtbtn-${pi}-${wi}-${di}`;
+      if (di === 0) { dtb.style.background = day.color; dtb.style.color = ['#E8C84A','#50C878'].includes(day.color) ? '#000' : '#fff'; dtb.style.borderColor = day.color; }
+      dtb.textContent = day.day;
+      dtb.onclick = () => switchDayTab(pi, wi, di);
+      dayTabsDiv.appendChild(dtb);
+
+      const dp = document.createElement('div');
+      dp.className = 'day-pane' + (di === 0 ? ' active' : '');
+      dp.id = `daypane-${pi}-${wi}-${di}`;
+
+      // Session toggle
+      dp.innerHTML = `
+        <div class="sess-toggle">
+          <button class="sess-btn active" id="sbtn-${pi}-${wi}-${di}-m" onclick="switchSess(${pi},${wi},${di},'m')" style="background:${day.color};color:${['#E8C84A','#50C878'].includes(day.color)?'#000':'#fff'};border-color:${day.color}">🌅 MORNING</button>
+          <button class="sess-btn" id="sbtn-${pi}-${wi}-${di}-e" onclick="switchSess(${pi},${wi},${di},'e')" style="background:#111;color:#555;border-color:#1e1e1e">🌆 EVENING</button>
+        </div>
+      `;
+
+      // Morning session
+      const morn = document.createElement('div');
+      morn.className = 'sess-content active';
+      morn.id = `sess-${pi}-${wi}-${di}-m`;
+
+      let warmupHtml = '';
+      if (day.morning.warmup && day.morning.warmup.length) {
+        warmupHtml = `<div class="warmup-box"><div class="wu-lbl">WARM-UP · DO NOT SKIP</div><div class="wu-tags">${day.morning.warmup.map(w=>`<span class="wu-tag">→ ${w}</span>`).join('')}</div></div>`;
+      }
+
+      let exHtml = '<div class="ex-list">';
+      day.morning.exercises.forEach((ex, ei) => {
+        const eid = `ex-${pi}-${wi}-${di}-${ei}`;
+        const modColor = ex.mod === 'BEGINNER' ? '#E8C84A' : ex.mod === 'PROGRESSING' ? '#4A9FE0' : ex.mod === 'FULL PROGRAM' ? '#50C878' : ex.mod === 'PROGRESSION' ? '#FF6B35' : '';
+        const modBadge = ex.mod ? `<div class="mod-badge" style="color:${modColor};border-color:${modColor}33;background:${modColor}15">${ex.mod}</div>` : '';
+        const ytKey = Object.keys(YT).find(k => ex.n.toLowerCase().includes(k.toLowerCase()) || k.toLowerCase().includes(ex.n.toLowerCase().split(' ').slice(0,2).join(' ')));
+        const ytUrl = YT[ex.n] || (ytKey ? YT[ytKey] : `https://www.youtube.com/results?search_query=${encodeURIComponent(ex.n + ' exercise tutorial')}`);
+        exHtml += `
+          <div class="ex-card" id="exc-${eid}" style="border-left-color:#222" onclick="toggleExCard('${eid}')">
+            <div class="ex-top">
+              <div class="ex-num" id="exn-${eid}">${ei+1}</div>
+              <div class="ex-info">
+                <div class="ex-name">${ex.n.toUpperCase()}</div>
+                <div class="ex-sets">${ex.s} sets × ${ex.r} · Rest ${ex.rest} · <span style="color:${day.color}99">${ex.m}</span></div>
+              </div>
+              <div class="ex-right">
+                ${modBadge}
+                <div class="ex-arrow" id="exa-${eid}">▼</div>
+              </div>
+            </div>
+            <div class="ex-body" id="exb-${eid}">
+              ${ex.how ? `<div class="det-row"><div class="det-lbl" style="color:${day.color}">HOW TO DO IT</div><div class="det-txt">${ex.how}</div></div>` : ''}
+              ${ex.tip ? `<div class="det-row"><div class="det-lbl" style="color:#F59E0B">💡 TIP</div><div class="det-tip">${ex.tip}</div></div>` : ''}
+              <a href="${ytUrl}" target="_blank" class="yt-link"><span class="yt-icon">▶️</span> WATCH ON YOUTUBE</a>
+            </div>
+          </div>`;
+      });
+      exHtml += '</div>';
+
+      const finHtml = day.morning.finisher ? `<div class="finisher" style="background:${day.color}15;border-color:${day.color}"><div class="fin-lbl" style="color:${day.color}">🔥 FINISHER</div><div class="fin-txt">${day.morning.finisher}</div></div>` : '';
+
+      morn.innerHTML = `
+        <div style="display:flex;justify-content:space-between;font-family:'DM Sans';font-size:11px;color:#444;margin-bottom:8px"><span>${day.morning.title}</span><span style="color:${day.color}">⏱ ${day.morning.dur}</span></div>
+        ${warmupHtml}${exHtml}${finHtml}
+      `;
+
+      // Evening session
+      const eve = document.createElement('div');
+      eve.className = 'sess-content';
+      eve.id = `sess-${pi}-${wi}-${di}-e`;
+
+      let eveHtml = `<div style="display:flex;justify-content:space-between;font-family:'DM Sans';font-size:11px;color:#444;margin-bottom:10px"><span>${day.evening.title}</span><span style="color:${day.color}">⏱ ${day.evening.dur}</span></div>`;
+      day.evening.exercises.forEach(ev => {
+        eveHtml += `<div class="eve-card" style="border-left-color:${day.color}55"><div class="eve-top"><div><div class="eve-name">${ev.p.toUpperCase()}</div>${ev.d ? `<div class="eve-detail">${ev.d}</div>` : ''}</div><div class="eve-badge" style="background:${day.color}15;border-color:${day.color}30;color:${day.color}">${ev.t}</div></div></div>`;
+      });
+      eve.innerHTML = eveHtml;
+
+      dp.appendChild(morn);
+      dp.appendChild(eve);
+      dayPanesDiv.appendChild(dp);
+    });
+
+    wp.appendChild(dayTabsDiv);
+    wp.appendChild(dayPanesDiv);
+    wkPanesDiv.appendChild(wp);
+  });
+
+  pp.appendChild(wkSel);
+  pp.appendChild(wkPanesDiv);
+  phasePanes.appendChild(pp);
+});
+
+// Build timeline
+const tlEl = document.getElementById('timeline-content');
+TIMELINE.forEach(t => {
+  tlEl.innerHTML += `
+    <div class="tl-item">
+      <div class="tl-dot" style="border-color:${t.color};background:${t.color}"></div>
+      <div class="tl-content">
+        <div class="tl-week" style="color:${t.color}">${t.week}</div>
+        <div class="tl-title">${t.title}</div>
+        <div class="tl-body">${t.body}</div>
+        <div class="tl-milestones">${t.milestones.map(m=>`<div class="milestone" style="color:${t.color};border-color:${t.color}33;background:${t.color}0f">✓ ${m}</div>`).join('')}</div>
+      </div>
+    </div>`;
+});
+
+// Build exercise guide
+const egEl = document.getElementById('ex-guide-content');
+ALL_EXERCISES.forEach(cat => {
+  let html = `<div style="font-size:16px;font-weight:700;letter-spacing:2px;color:${cat.color};margin:14px 0 8px">${cat.cat}</div>`;
+  cat.list.forEach((ex,i) => {
+    const ytUrl = YT[ex.yt] || `https://www.youtube.com/results?search_query=${encodeURIComponent(ex.n+' exercise tutorial')}`;
+    html += `
+      <div style="background:#0c0c0c;border:1px solid #1e1e1e;border-left:3px solid ${cat.color}55;border-radius:0 2px 2px 0;padding:12px;margin-bottom:6px">
+        <div style="font-size:14px;font-weight:600;letter-spacing:.5px;margin-bottom:4px">${ex.n.toUpperCase()}</div>
+        <div style="font-family:'DM Sans';font-size:11px;color:#bbb;line-height:1.6;margin-bottom:4px">${ex.how}</div>
+        <div style="font-family:'DM Sans';font-size:11px;color:#F59E0B;font-style:italic;margin-bottom:8px">${ex.tip}</div>
+        <a href="${ytUrl}" target="_blank" class="yt-link"><span>▶️</span> WATCH TUTORIAL ON YOUTUBE</a>
+      </div>`;
+  });
+  egEl.innerHTML += html;
+});
+
+// Build tracker
+const tgEl = document.getElementById('tracker-grid');
+TRACKING.forEach(t => {
+  tgEl.innerHTML += `
+    <div class="tracker-card">
+      <div class="tracker-val" style="color:${t.color}">—</div>
+      <div class="tracker-lbl">${t.label}</div>
+      <div class="progress-bar-wrap"><div class="progress-bar" style="background:${t.color};width:0%"></div></div>
+      <div style="font-family:'DM Sans';font-size:9px;color:#444;margin-top:6px;line-height:1.4">${t.tip}</div>
+    </div>`;
+});
+
+const ttEl = document.getElementById('tracking-tips');
+TRACKING.forEach(t => {
+  ttEl.innerHTML += `<div style="display:flex;gap:10px;font-family:'DM Sans';font-size:12px;color:#777;margin-bottom:7px;line-height:1.5"><span style="color:${t.color};font-weight:700;flex-shrink:0">→</span><span><strong style="color:#aaa">${t.label}:</strong> ${t.tip}</span></div>`;
+});
+
+const wcEl = document.getElementById('weekly-check');
+WEEKLY_CHECK.forEach(c => {
+  wcEl.innerHTML += `<div style="display:flex;gap:10px;font-family:'DM Sans';font-size:12px;color:#777;margin-bottom:6px;line-height:1.5;align-items:center"><div style="width:14px;height:14px;border:1px solid #2a2a2a;border-radius:2px;flex-shrink:0"></div>${c}</div>`;
+});
+
+// ─── INTERACTIONS ────────────────────────────────────────────────────────────
+
+function switchTab(name) {
+  document.querySelectorAll('.tab-pane').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + name).classList.add('active');
+  const tabs = ['program','timeline','exercises','tracker'];
+  document.querySelectorAll('.tab-btn')[tabs.indexOf(name)].classList.add('active');
+  window.scrollTo(0, document.getElementById('main-tabs').offsetTop - 2);
+}
+
+function switchPhase(pi) {
+  document.querySelectorAll('.phase-pane').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.ph-btn').forEach((b, i) => {
+    b.classList.remove('active');
+    b.style.background = ''; b.style.color = '#666'; b.style.borderColor = '#1e1e1e';
+  });
+  document.getElementById('phase-' + pi).classList.add('active');
+  const btn = document.getElementById('phbtn-' + pi);
+  btn.classList.add('active');
+  btn.style.background = PHASE_COLORS[pi]; btn.style.color = '#000'; btn.style.borderColor = PHASE_COLORS[pi];
+}
+
+function switchWeek(pi, wi) {
+  const pane = document.getElementById('phase-' + pi);
+  pane.querySelectorAll('.phase-pane').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll(`#wksel-${pi} .wk-btn`).forEach((b, i) => {
+    b.classList.remove('active');
+    b.style.background = ''; b.style.color = '#555'; b.style.borderColor = '#1e1e1e';
+  });
+  document.getElementById(`wkpane-${pi}-${wi}`).classList.add('active');
+  const wb = document.getElementById(`wkbtn-${pi}-${wi}`);
+  wb.classList.add('active');
+  wb.style.background = PHASE_COLORS[pi]; wb.style.color = '#000'; wb.style.borderColor = PHASE_COLORS[pi];
+}
+
+function switchDayTab(pi, wi, di) {
+  const wp = document.getElementById(`wkpane-${pi}-${wi}`);
+  wp.querySelectorAll('.day-pane').forEach(p => p.classList.remove('active'));
+  wp.querySelectorAll('.day-tab-btn').forEach(b => {
+    b.classList.remove('active'); b.style.background = ''; b.style.color = '#555'; b.style.borderColor = '#1e1e1e';
+  });
+  document.getElementById(`daypane-${pi}-${wi}-${di}`).classList.add('active');
+  const db = document.getElementById(`dtbtn-${pi}-${wi}-${di}`);
+  db.classList.add('active');
+  const dc = PHASES[pi].weeks_data[wi].days[di].color;
+  db.style.background = dc; db.style.color = ['#E8C84A','#50C878'].includes(dc) ? '#000' : '#fff'; db.style.borderColor = dc;
+  // reset to morning
+  document.getElementById(`sess-${pi}-${wi}-${di}-m`).classList.add('active');
+  document.getElementById(`sess-${pi}-${wi}-${di}-e`).classList.remove('active');
+  const mb = document.getElementById(`sbtn-${pi}-${wi}-${di}-m`);
+  const eb = document.getElementById(`sbtn-${pi}-${wi}-${di}-e`);
+  mb.style.background = dc; mb.style.color = ['#E8C84A','#50C878'].includes(dc) ? '#000' : '#fff'; mb.style.borderColor = dc;
+  eb.style.background = '#111'; eb.style.color = '#555'; eb.style.borderColor = '#1e1e1e';
+}
+
+function switchSess(pi, wi, di, sess) {
+  const m = document.getElementById(`sess-${pi}-${wi}-${di}-m`);
+  const e = document.getElementById(`sess-${pi}-${wi}-${di}-e`);
+  const mb = document.getElementById(`sbtn-${pi}-${wi}-${di}-m`);
+  const eb = document.getElementById(`sbtn-${pi}-${wi}-${di}-e`);
+  const dc = PHASES[pi].weeks_data[wi].days[di].color;
+  const dark = ['#E84545','#FF6B35'].includes(dc);
+  if (sess === 'm') {
+    m.classList.add('active'); e.classList.remove('active');
+    mb.style.background = dc; mb.style.color = dark ? '#fff' : '#000'; mb.style.borderColor = dc;
+    eb.style.background = '#111'; eb.style.color = '#555'; eb.style.borderColor = '#1e1e1e';
+  } else {
+    e.classList.add('active'); m.classList.remove('active');
+    eb.style.background = dc; eb.style.color = dark ? '#fff' : '#000'; eb.style.borderColor = dc;
+    mb.style.background = '#111'; mb.style.color = '#555'; mb.style.borderColor = '#1e1e1e';
+  }
+}
+
+function toggleExCard(eid) {
+  const body = document.getElementById('exb-' + eid);
+  const card = document.getElementById('exc-' + eid);
+  const num = document.getElementById('exn-' + eid);
+  const arr = document.getElementById('exa-' + eid);
+  const open = body.classList.toggle('open');
+  // find color from parent context - use gold as fallback
+  card.style.borderLeftColor = open ? '#E8C84A' : '#222';
+  num.style.background = open ? '#E8C84A' : '#161616';
+  num.style.color = open ? '#000' : '#555';
+  num.style.border = open ? 'none' : '1px solid #2a2a2a';
+  arr.textContent = open ? '▲' : '▼';
+}
+</script>
+</body>
+</html>
